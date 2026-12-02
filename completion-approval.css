@@ -1,0 +1,371 @@
+/* ==========================================================================
+   UI-Saster — Department of Completion Approval (completion-approval.css)
+   Supreme Courtroom / Government Bureaucracy Aesthetic
+   ========================================================================== */
+
+.court-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1850;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+.court-modal[hidden] {
+  display: none;
+}
+
+.court-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.court-dialog {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 100%);
+  border: 5px solid #18181b;
+  border-radius: 14px 22px 10px 18px;
+  box-shadow: 10px 10px 0 #16a34a, -5px -5px 0 #dc2626;
+  padding: 18px 22px 24px;
+  animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  outline: none;
+}
+
+.court-top-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 3px double #18181b;
+  padding-bottom: 12px;
+}
+
+.court-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.court-gavel {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fde047;
+  border: 3px solid #18181b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  box-shadow: 3px 3px 0 #18181b;
+  flex-shrink: 0;
+}
+
+.court-heading {
+  margin: 0;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 900;
+  color: #18181b;
+}
+
+.court-sub {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #991b1b;
+}
+
+.court-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.court-case-no {
+  font-family: "Courier New", monospace;
+  font-size: 0.82rem;
+  font-weight: 900;
+  background: #18181b;
+  color: #fde047;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.court-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid #18181b;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.court-progress-wrap {
+  margin: 12px 0 16px;
+  background: #ffffff;
+  border: 2.5px solid #18181b;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.court-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: "Comic Sans MS", cursive;
+  font-weight: 800;
+  font-size: 0.86rem;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.court-stamp-badge {
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #b91c1c;
+  border: 2px solid #b91c1c;
+  padding: 2px 8px;
+  transform: rotate(-3deg);
+  background: #fee2e2;
+}
+
+.court-progress-track {
+  height: 14px;
+  background: #e5e7eb;
+  border: 2px solid #18181b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.court-progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(45deg, #22c55e, #22c55e 12px, #fde047 12px, #fde047 24px);
+  transition: width 0.3s ease;
+}
+
+.court-stage-body {
+  background: #ffffff;
+  border: 3px solid #18181b;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 5px 5px 0 #18181b;
+}
+
+.court-stage-title {
+  margin: 0 0 6px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 1.15rem;
+  color: #9a3412;
+}
+
+.court-task-callout {
+  background: #f8fafc;
+  border-left: 5px solid #ea580c;
+  padding: 9px 12px;
+  margin: 8px 0 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.court-field {
+  margin-bottom: 12px;
+}
+.court-field label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+.court-input,
+.court-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2.5px solid #18181b;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: #fffdf7;
+}
+.court-input:focus,
+.court-select:focus {
+  outline: 3px solid #22c55e;
+  outline-offset: 2px;
+}
+
+.judge-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff7ed;
+  border: 2.5px solid #18181b;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  box-shadow: 4px 4px 0 #fde047;
+}
+.judge-avatar {
+  font-size: 2.2rem;
+  flex-shrink: 0;
+}
+.judge-speech strong {
+  display: block;
+  font-size: 0.76rem;
+  color: #991b1b;
+  text-transform: uppercase;
+}
+.judge-speech p {
+  margin: 2px 0 0;
+  font-family: "Comic Sans MS", cursive;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.court-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.court-choice-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border: 2.5px solid #18181b;
+  border-radius: 8px;
+  background: #fffaf0;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.court-choice-btn:hover {
+  background: #fef08a;
+}
+.court-choice-btn.selected {
+  background: #bbf7d0;
+  box-shadow: 3px 3px 0 #16a34a;
+}
+
+.witness-cards {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+.witness-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f8fafc;
+  border: 2px dashed #475569;
+  border-radius: 10px;
+  padding: 10px 12px;
+  animation: taskDramaticEnter 0.35s ease both;
+}
+.witness-emoji {
+  font-size: 1.7rem;
+}
+
+.committee-checklist {
+  list-style: none;
+  margin: 10px 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.committee-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  font-weight: 700;
+  font-size: 0.86rem;
+  background: #f8fafc;
+}
+.committee-checklist li.checked {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.tiny-checks-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tiny-check-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 2px solid #18181b;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.final-approval-stamp-box {
+  text-align: center;
+  padding: 14px;
+  border: 4px double #18181b;
+  border-radius: 12px;
+  background: #fffdf5;
+  margin-bottom: 14px;
+}
+
+.stamp-approved-completion {
+  display: inline-block;
+  border: 5px solid #16a34a;
+  color: #16a34a;
+  background: #dcfce7;
+  font-family: "Arial Black", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  padding: 8px 18px;
+  border-radius: 8px;
+  transform: rotate(-4deg);
+  box-shadow: 4px 4px 0 #dc2626;
+  animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.btn-accept-consequences {
+  width: 100%;
+  padding: 15px 18px;
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+  color: #ffffff;
+  border: 4px solid #18181b;
+  border-radius: 10px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 1.02rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 #18181b;
+}
+.btn-accept-consequences:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 680px) {
+  .court-choices-grid {
+    grid-template-columns: 1fr;
+  }
+  .court-dialog {
+    padding: 14px;
+  }
+}
