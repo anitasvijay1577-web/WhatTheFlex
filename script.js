@@ -775,9 +775,9 @@ document.addEventListener("DOMContentLoaded", () => {
     lastCelebratedId = null;
   }
 
-  function addTask(text, priority = "normal") {
+  function addTask(text, priority = "normal", customMessage = "") {
     const cleaned = text.trim();
-    if (!cleaned) return;
+    if (!cleaned) return null;
     const newTask = {
       id: `task-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       text: cleaned,
@@ -788,7 +788,8 @@ document.addEventListener("DOMContentLoaded", () => {
     tasks.unshift(newTask);
     saveTasks();
     renderTasks();
-    setReaction("🤡", pickRandom(addMessages));
+    setReaction("🤡", customMessage || pickRandom(addMessages));
+    return newTask;
   }
 
   function toggleTask(id) {
@@ -829,10 +830,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   taskForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!taskInput) return;
-    addTask(taskInput.value, taskPriority?.value || "normal");
-    taskInput.value = "";
-    taskInput.focus();
+    const draftText = taskInput ? taskInput.value : "";
+    const priority = taskPriority ? taskPriority.value : "normal";
+    if (window.UISasterRegistration?.open) {
+      window.UISasterRegistration.open({ title: draftText, priority });
+    } else if (draftText.trim()) {
+      addTask(draftText, priority);
+      if (taskInput) taskInput.value = "";
+    }
   });
 
   taskListEl?.addEventListener("click", (e) => {
@@ -868,11 +873,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   clearCompletedBtn?.addEventListener("click", clearCompletedTasks);
 
-  // Preset Chore Buttons (Instant Task Templates)
+  // Preset Chore Buttons (Opens Form 27-B pre-filled with chosen chore)
   document.querySelectorAll(".preset-task-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const preset = btn.dataset.preset;
-      if (preset) {
+      if (!preset) return;
+      if (window.UISasterRegistration?.open) {
+        window.UISasterRegistration.open({ title: preset, priority: "normal" });
+      } else {
         addTask(preset, "normal");
         document.getElementById("task-manager")?.scrollIntoView({ behavior: "smooth" });
       }
@@ -935,6 +943,19 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
     pickRandom(effects)();
   });
+
+  // Expose shared bridge for Department of Unnecessary Task Registration
+  window.UISasterApp = {
+    addTask,
+    showToast,
+    setReaction,
+    launchConfetti,
+    escapeHtml,
+    pickRandom,
+    clearDraftInput: () => {
+      if (taskInput) taskInput.value = "";
+    },
+  };
 
   // Initial task render
   renderTasks();

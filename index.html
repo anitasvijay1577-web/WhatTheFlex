@@ -11,6 +11,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="registration.css" />
 </head>
 <body>
   <!-- Skip link for accessibility -->
@@ -657,27 +658,38 @@
             <span class="reaction-text" id="reactionText">Welcome to UI-Saster! Add a task and pretend you have a plan.</span>
           </div>
 
-          <!-- Add Task Form -->
-          <form class="task-add-form" id="taskForm">
-            <label for="taskInput" class="sr-only">New task description</label>
-            <input
-              type="text"
-              id="taskInput"
-              class="task-input"
-              placeholder="Enter a doomed task (e.g. 'Drink water', 'Fix life')..."
-              maxlength="140"
-              required
-            />
-            <label for="taskPriority" class="sr-only">Task urgency level</label>
-            <select id="taskPriority" class="task-priority-select" aria-label="Task drama level">
-              <option value="normal">🤷 Casual Panic</option>
-              <option value="urgent">🚨 SEND HELP NOW</option>
-              <option value="later">🦥 Maybe Next Century</option>
-            </select>
-            <button type="submit" class="btn-add-task" id="addTaskBtn">
-              + ADD VICTIM!!
-            </button>
-          </form>
+          <!-- Add Task Entry Point: Department of Unnecessary Task Registration -->
+          <div class="reg-entry-box" id="regEntryBox">
+            <div class="reg-entry-header">
+              <span class="reg-dept-pill">🏛️ DEPT. OF UNNECESSARY TASK REGISTRATION</span>
+              <span class="reg-motto">WE MAKE SIMPLE THINGS UNNECESSARILY DIFFICULT.</span>
+            </div>
+            <p class="reg-entry-subtitle">Your productivity is our administrative burden.</p>
+            <div class="reg-entry-actions">
+              <button type="button" class="btn-apply-permission" id="openRegistrationBtn">
+                📜 APPLY FOR PERMISSION TO ADD A TASK
+              </button>
+            </div>
+            <form class="task-add-form reg-quick-draft" id="taskForm">
+              <label for="taskInput" class="sr-only">Optional draft task title</label>
+              <input
+                type="text"
+                id="taskInput"
+                class="task-input"
+                placeholder="Optional: draft task here, then apply for Form 27-B permission..."
+                maxlength="140"
+              />
+              <label for="taskPriority" class="sr-only">Task urgency level</label>
+              <select id="taskPriority" class="task-priority-select" aria-label="Task drama level">
+                <option value="normal">🤷 Casual Panic</option>
+                <option value="urgent">🚨 SEND HELP NOW</option>
+                <option value="later">🦥 Maybe Next Century</option>
+              </select>
+              <button type="submit" class="btn-add-task" id="addTaskBtn">
+                START FORM 27-B →
+              </button>
+            </form>
+          </div>
 
           <!-- Filter Tabs & Clear Completed Controls -->
           <div class="task-toolbar">
@@ -912,9 +924,63 @@
     </div>
   </div>
 
+  <!-- Department of Unnecessary Task Registration Modal -->
+  <div class="reg-modal" id="registrationModal" role="dialog" aria-modal="true" aria-labelledby="regModalTitle" hidden>
+    <div class="reg-backdrop" id="regBackdrop"></div>
+    <div class="reg-dialog" tabindex="-1">
+      <div class="reg-top-bar">
+        <div class="reg-dept-title-wrap">
+          <span class="reg-seal" aria-hidden="true">🥔</span>
+          <div>
+            <h2 id="regModalTitle" class="reg-modal-heading">GOVERNMENT OF PROCRASTINATION</h2>
+            <p class="reg-modal-sub">Department of Unnecessary Task Registration • Form 27-B Portal</p>
+          </div>
+        </div>
+        <div class="reg-top-controls">
+          <span class="reg-app-no" id="regAppNumber">TASK-000420</span>
+          <button type="button" class="reg-sound-btn" id="regSoundToggle" aria-pressed="false" title="Toggle Gavel Sound">
+            🔇 Gavel: Muted
+          </button>
+          <button type="button" class="reg-close-btn" id="regCloseBtn" aria-label="Cancel registration">✕</button>
+        </div>
+      </div>
+
+      <!-- Fake Stamp & Ridiculous Progress Bar -->
+      <div class="reg-progress-wrap">
+        <div class="reg-progress-meta">
+          <span class="reg-stage-label" id="regStageLabel">Stage 1 of 5: Paperwork of Doom</span>
+          <span class="reg-fake-stamp" id="regFakeStamp">HIGHLY UNNECESSARY</span>
+        </div>
+        <div class="reg-progress-track" aria-hidden="true">
+          <div class="reg-progress-fill" id="regProgressFill" style="width: 20%"></div>
+        </div>
+        <ol class="reg-step-pills" id="regStepPills" aria-label="Registration stages">
+          <li data-step="1" class="active">1. Paperwork of Doom</li>
+          <li data-step="2">2. Interrogation Hour</li>
+          <li data-step="3">3. Excuse Registration</li>
+          <li data-step="4">4. Potato Verification</li>
+          <li data-step="5">5. Waiting for Someone Important</li>
+        </ol>
+      </div>
+
+      <!-- Fake Clerk Character -->
+      <div class="reg-clerk-row" aria-live="polite">
+        <div class="reg-clerk-avatar" aria-hidden="true">👨‍💼</div>
+        <div class="reg-clerk-bubble">
+          <strong>Clerk Ramesh (Senior Paperwork Officer):</strong>
+          <span id="regClerkText">Please take a token. There are 847 people ahead of you.</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Stage Body -->
+      <div class="reg-stage-container" id="regStageContainer"></div>
+    </div>
+  </div>
+
   <!-- Live Toast Notification -->
   <div class="portal-toast" id="portalToast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
+  <script src="registration.js"></script>
 </body>
 </html>

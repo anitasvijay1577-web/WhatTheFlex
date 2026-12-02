@@ -1,0 +1,739 @@
+/* ==========================================================================
+   UI-Saster — Department of Unnecessary Task Registration (registration.css)
+   Neon Pink, Radioactive Green, Bright Yellow, Cyan & Orange Bureaucracy
+   ========================================================================== */
+
+/* Entry Point Box in Task Disaster Zone */
+.reg-entry-box {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(253, 224, 71, 0.22),
+      rgba(253, 224, 71, 0.22) 12px,
+      rgba(255, 247, 237, 0.9) 12px,
+      rgba(255, 247, 237, 0.9) 24px
+    );
+  border: 4px dashed #ff2e93;
+  border-radius: 16px 6px 20px 8px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  box-shadow: 6px 6px 0 #06b6d4;
+}
+
+.reg-entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.reg-dept-pill {
+  background: #18181b;
+  color: #39ff14;
+  font-family: "Courier New", monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border: 2px solid #39ff14;
+  border-radius: 4px;
+}
+
+.reg-motto {
+  font-family: "Times New Roman", serif;
+  font-weight: 900;
+  font-size: 0.76rem;
+  color: #9a3412;
+  letter-spacing: 0.04em;
+  background: #fde047;
+  padding: 3px 8px;
+  border: 1.5px solid #18181b;
+  transform: rotate(0.8deg);
+}
+
+.reg-entry-subtitle {
+  margin: 4px 0 12px;
+  font-family: "Times New Roman", Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.btn-apply-permission {
+  width: 100%;
+  padding: 15px 18px;
+  background: linear-gradient(120deg, #ff2e93 0%, #f97316 55%, #facc15 100%);
+  color: #111827;
+  border: 4px solid #18181b;
+  border-radius: 12px 24px 8px 18px;
+  font-family: "Comic Sans MS", "Arial Black", cursive, sans-serif;
+  font-size: clamp(0.98rem, 1.8vw, 1.18rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 #18181b;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-apply-permission:hover {
+  transform: translate(-2px, -2px) rotate(-0.5deg);
+  box-shadow: 8px 8px 0 #06b6d4;
+}
+.btn-apply-permission:focus-visible {
+  outline: 4px solid #06b6d4;
+  outline-offset: 3px;
+}
+
+.reg-quick-draft {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+/* Registration Modal Overlay */
+.reg-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1800;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+.reg-modal[hidden] {
+  display: none;
+}
+
+.reg-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.reg-dialog {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(6, 182, 212, 0.14), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(255, 46, 147, 0.12), transparent 45%),
+    linear-gradient(180deg, #fffdf2 0%, #fef9c3 100%);
+  border: 5px solid #18181b;
+  border-radius: 18px 8px 22px 10px;
+  box-shadow: 10px 10px 0 #ff2e93, -6px -6px 0 #06b6d4;
+  padding: 18px 22px 24px;
+  animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  outline: none;
+}
+
+.reg-top-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 3px dashed #f97316;
+}
+
+.reg-dept-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reg-seal {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fde047;
+  border: 3px solid #18181b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 3px 3px 0 #ff2e93;
+  animation: gentleWobbleSpin 10s linear infinite;
+  flex-shrink: 0;
+}
+
+.reg-modal-heading {
+  margin: 0;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 900;
+  color: #18181b;
+  letter-spacing: 0.04em;
+}
+
+.reg-modal-sub {
+  margin: 2px 0 0;
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #9a3412;
+}
+
+.reg-top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reg-app-no {
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+  font-size: 0.84rem;
+  background: #18181b;
+  color: #39ff14;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 2px solid #06b6d4;
+}
+
+.reg-sound-btn {
+  background: #e0f2fe;
+  color: #0f172a;
+  border: 2px solid #0284c7;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.reg-sound-btn[aria-pressed="true"] {
+  background: #39ff14;
+  border-color: #18181b;
+}
+
+.reg-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid #18181b;
+  background: #ff2e93;
+  color: #ffffff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* Exaggerated Progress Bar & Ridiculous Labels */
+.reg-progress-wrap {
+  margin: 14px 0;
+  background: #ffffff;
+  border: 2.5px solid #18181b;
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 4px 4px 0 #fde047;
+}
+
+.reg-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.reg-stage-label {
+  font-family: "Comic Sans MS", cursive;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #9a3412;
+}
+
+.reg-fake-stamp {
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+  font-size: 0.72rem;
+  color: #dc2626;
+  border: 2.5px solid #dc2626;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transform: rotate(-4deg);
+  background: rgba(254, 226, 226, 0.7);
+}
+
+.reg-progress-track {
+  height: 16px;
+  background: #e5e7eb;
+  border: 2.5px solid #18181b;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.reg-progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    #ff2e93,
+    #ff2e93 12px,
+    #39ff14 12px,
+    #39ff14 24px,
+    #06b6d4 24px,
+    #06b6d4 36px
+  );
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reg-step-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.reg-step-pills li {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 4px 5px;
+  border-radius: 6px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #64748b;
+}
+.reg-step-pills li.active {
+  background: #fde047;
+  color: #18181b;
+  border-color: #18181b;
+  box-shadow: 2px 2px 0 #ff2e93;
+}
+.reg-step-pills li.done {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #16a34a;
+}
+
+/* Fake Clerk Speech Bubble */
+.reg-clerk-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.reg-clerk-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #cffafe;
+  border: 3px solid #18181b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.reg-clerk-bubble {
+  position: relative;
+  flex: 1;
+  background: #ffffff;
+  border: 2.5px solid #18181b;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 0.85rem;
+  color: #18181b;
+  box-shadow: 4px 4px 0 #06b6d4;
+}
+.reg-clerk-bubble strong {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  color: #ff2e93;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+/* Stage Body */
+.reg-stage-container {
+  background: #ffffff;
+  border: 3px solid #18181b;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 6px 6px 0 #f97316;
+}
+
+.reg-stage-heading {
+  margin: 0 0 6px;
+  font-family: "Comic Sans MS", "Arial Black", cursive;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  color: #be123c;
+  text-shadow: 1px 1px 0 #fde047;
+}
+
+.reg-stage-question {
+  margin: 0 0 14px;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.reg-field-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.84rem;
+  margin-bottom: 6px;
+  color: #18181b;
+}
+
+.reg-text-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 3px solid #18181b;
+  border-radius: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  background: #fffdf7;
+  box-shadow: 3px 3px 0 #06b6d4;
+}
+.reg-text-input:focus {
+  outline: 3px solid #ff2e93;
+  outline-offset: 2px;
+}
+
+.reg-input-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.reg-error-msg {
+  color: #dc2626;
+  font-family: "Comic Sans MS", cursive;
+  font-weight: 800;
+}
+
+.reg-priority-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Option Cards (Stages 2 & 3) */
+.reg-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.reg-option-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border: 2.5px solid #18181b;
+  border-radius: 10px;
+  background: #fffaf0;
+  color: #18181b;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #cbd5e1;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.reg-option-btn:hover {
+  background: #fef08a;
+  transform: translateY(-2px);
+}
+.reg-option-btn.selected {
+  background: #39ff14;
+  border-color: #18181b;
+  box-shadow: 4px 4px 0 #ff2e93;
+}
+.reg-option-btn:focus-visible {
+  outline: 3px solid #06b6d4;
+  outline-offset: 2px;
+}
+
+.reg-reaction-bubble {
+  background: #fdf2f8;
+  border: 2.5px dashed #ff2e93;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #831843;
+  margin-bottom: 12px;
+}
+
+/* Stage 4 CAPTCHA Challenges */
+.captcha-box {
+  background: #f0fdfa;
+  border: 3px dashed #06b6d4;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.captcha-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.captcha-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 10px;
+  border: 2.5px solid #18181b;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.84rem;
+  box-shadow: 3px 3px 0 #fde047;
+}
+.captcha-choice-btn .big-emoji {
+  font-size: 2rem;
+}
+.captcha-choice-btn:hover {
+  background: #fef9c3;
+}
+
+.captcha-easy-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  background: #39ff14;
+  color: #111827;
+  border: 3px solid #18181b;
+  border-radius: 10px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 #ff2e93;
+}
+
+.captcha-status {
+  margin-top: 10px;
+  font-family: "Comic Sans MS", cursive;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.captcha-status.ok {
+  background: #dcfce7;
+  color: #14532d;
+  border: 2px solid #16a34a;
+}
+.captcha-status.err {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #dc2626;
+}
+
+.btn-skip-captcha {
+  background: #e2e8f0;
+  color: #1e293b;
+  border: 2px dashed #475569;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Stage 5 Review Animation & Official Receipt */
+.review-loader-box {
+  text-align: center;
+  padding: 18px 10px;
+}
+.review-spinner {
+  font-size: 2.6rem;
+  display: inline-block;
+  animation: gentleWobbleSpin 1.4s linear infinite;
+}
+.review-step-msg {
+  font-family: "Comic Sans MS", cursive;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #9a3412;
+  margin: 12px 0;
+}
+
+.receipt-certificate {
+  position: relative;
+  background: #fffef5;
+  border: 4px double #18181b;
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-family: "Courier New", Courier, monospace;
+  box-shadow: 6px 6px 0 #39ff14;
+}
+
+.receipt-header {
+  text-align: center;
+  border-bottom: 2px dashed #18181b;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+.receipt-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+.receipt-header p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.receipt-stamp-approved {
+  display: inline-block;
+  margin: 8px auto;
+  padding: 5px 14px;
+  border: 4px solid #16a34a;
+  color: #16a34a;
+  font-family: "Arial Black", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+  border-radius: 6px;
+  transform: rotate(-5deg);
+  animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.receipt-rows {
+  font-size: 0.86rem;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+.receipt-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px dotted #cbd5e1;
+  padding: 3px 0;
+  flex-wrap: wrap;
+}
+
+.receipt-footer-note {
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin: 12px 0 14px;
+  padding: 8px;
+  background: #fef9c3;
+  border-top: 2px dashed #18181b;
+  border-bottom: 2px dashed #18181b;
+}
+
+.btn-final-confirm {
+  width: 100%;
+  padding: 15px 18px;
+  background: linear-gradient(90deg, #39ff14, #22c55e);
+  color: #111827;
+  border: 4px solid #18181b;
+  border-radius: 10px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 1.08rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 #18181b;
+}
+.btn-final-confirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Stage Footer Navigation */
+.reg-nav-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px dotted #cbd5e1;
+}
+
+.reg-nav-left,
+.reg-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reg-btn-secondary {
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 2.5px solid #18181b;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.reg-btn-cancel {
+  background: #ffe4e6;
+  color: #be123c;
+  border: 2.5px solid #be123c;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.reg-btn-next {
+  background: #f97316;
+  color: #ffffff;
+  border: 3px solid #18181b;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-family: "Comic Sans MS", cursive;
+  font-weight: 900;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #fde047;
+}
+.reg-btn-next:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+@keyframes stampSlam {
+  0% { opacity: 0; transform: scale(2.4) rotate(-18deg); }
+  70% { opacity: 1; transform: scale(0.92) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-5deg); }
+}
+
+@media (max-width: 680px) {
+  .reg-dialog {
+    padding: 14px 14px 18px;
+  }
+  .reg-step-pills {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .reg-options-grid,
+  .captcha-grid {
+    grid-template-columns: 1fr;
+  }
+}
