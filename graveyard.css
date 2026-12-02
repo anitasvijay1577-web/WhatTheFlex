@@ -1,0 +1,300 @@
+/* ==========================================================================
+   UI-Saster — The Motivation Graveyard (graveyard.css)
+   Dark Midnight Cemetery Aesthetic, CSS Mist, Candles & Tombstones
+   ========================================================================== */
+
+.graveyard-section {
+  position: relative;
+  margin-top: 56px;
+  padding: 52px 0 64px;
+  background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 45%, #050811 100%);
+  color: #f1f5f9;
+  border-top: 5px solid #475569;
+  border-bottom: 5px solid #475569;
+  overflow: hidden;
+}
+
+.graveyard-mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 85%, rgba(148, 163, 184, 0.14), transparent 55%),
+    radial-gradient(ellipse at 85% 75%, rgba(148, 163, 184, 0.12), transparent 50%);
+  animation: fogDrift 14s ease-in-out infinite alternate;
+}
+
+.graveyard-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.graveyard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.graveyard-title {
+  margin: 0;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 900;
+  color: #fde047;
+  letter-spacing: 0.04em;
+  text-shadow: 0 3px 14px rgba(250, 204, 21, 0.25);
+}
+
+.graveyard-subtitle {
+  margin: 6px 0 0;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 0.98rem;
+  color: #cbd5e1;
+}
+
+.undertaker-widget {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(30, 41, 59, 0.92);
+  border: 2px solid #94a3b8;
+  border-radius: 14px;
+  padding: 12px 16px;
+  max-width: 440px;
+  box-shadow: 5px 5px 0 #020617;
+}
+.undertaker-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 2px solid #fde047;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+.undertaker-speech strong {
+  display: block;
+  font-size: 0.74rem;
+  color: #fde047;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.undertaker-speech p {
+  margin: 3px 0 0;
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.94rem;
+  color: #f8fafc;
+}
+
+/* Summary Stats */
+.graveyard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.grave-stat-card {
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid #475569;
+  border-radius: 12px;
+  padding: 14px 12px;
+  text-align: center;
+}
+.grave-stat-num {
+  display: block;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #fde047;
+}
+.grave-stat-label {
+  display: block;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+/* Search & Sort Controls */
+.graveyard-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.grave-search-wrap {
+  flex: 1 1 260px;
+}
+.grave-search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px solid #64748b;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.9rem;
+}
+.grave-search-input:focus {
+  outline: 3px solid #fde047;
+  outline-offset: 2px;
+}
+
+.grave-sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.grave-sort-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.grave-sort-select {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 2px solid #64748b;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* Tombstone Cards Grid */
+.tombstones-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tombstone-card {
+  position: relative;
+  text-align: center;
+  background: linear-gradient(180deg, #475569 0%, #334155 55%, #1e293b 100%);
+  border: 3px solid #94a3b8;
+  border-radius: 110px 110px 14px 14px;
+  padding: 24px 16px 18px;
+  color: #f8fafc;
+  cursor: pointer;
+  font-family: "Times New Roman", Georgia, serif;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+.tombstone-card:hover,
+.tombstone-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: #fde047;
+  box-shadow: 0 18px 34px rgba(250, 204, 21, 0.22);
+  outline: none;
+}
+
+.tomb-cross-row {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+.tomb-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fde047;
+  font-weight: 800;
+}
+.tomb-title {
+  margin: 8px 0 10px;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.tomb-details {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+.tombstone-card:hover .tomb-details {
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.tomb-status-pill {
+  display: inline-block;
+  margin-top: 10px;
+  background: #14532d;
+  color: #bbf7d0;
+  border: 1px solid #22c55e;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.tomb-decor {
+  margin-top: 8px;
+  font-size: 0.92rem;
+}
+
+/* Empty Graveyard State */
+.graveyard-empty {
+  text-align: center;
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px dashed #64748b;
+  border-radius: 16px;
+  padding: 36px 20px;
+}
+.empty-grave-art {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+.empty-grave-quote {
+  margin: 0 auto 14px;
+  max-width: 580px;
+  font-family: "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #e2e8f0;
+}
+.lonely-undertaker-sign {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  background: #fef3c7;
+  color: #451a03;
+  border: 3px solid #b45309;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 0.88rem;
+  transform: rotate(-1deg);
+}
+
+@media (max-width: 960px) {
+  .tombstones-grid,
+  .graveyard-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .tombstones-grid,
+  .graveyard-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
