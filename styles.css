@@ -1830,6 +1830,627 @@ body {
   }
 }
 
+/* ==========================================================================
+   UI-Saster Chaotic Task Portal — Styles, Mixed Fonts & Funny Animations
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2000;
+}
+
+.floating-emoji-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.floating-emoji-layer span {
+  position: absolute;
+  font-size: 1.65rem;
+  opacity: 0.22;
+  animation: emojiFloatDrift 14s ease-in-out infinite;
+}
+.floating-emoji-layer span:nth-child(1) { top: 18%; left: 4%; animation-delay: 0s; }
+.floating-emoji-layer span:nth-child(2) { top: 60%; left: 93%; animation-delay: 2s; font-size: 2rem; }
+.floating-emoji-layer span:nth-child(3) { top: 78%; left: 6%; animation-delay: 4s; }
+.floating-emoji-layer span:nth-child(4) { top: 34%; left: 95%; animation-delay: 1s; }
+.floating-emoji-layer span:nth-child(5) { top: 86%; left: 82%; animation-delay: 5.5s; }
+.floating-emoji-layer span:nth-child(6) { top: 48%; left: 2%; animation-delay: 3.2s; }
+.floating-emoji-layer span:nth-child(7) { top: 12%; left: 88%; animation-delay: 6.5s; }
+
+/* Mixed Ridiculous Typography & Awkward Charming Aesthetics */
+.chaos-title {
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+  font-size: 1.55rem;
+  color: #c2410c;
+  text-shadow: 2px 2px 0 #fde047;
+  letter-spacing: 0.03em;
+}
+
+.brand-subtitle {
+  font-family: "Times New Roman", Georgia, serif;
+  font-style: italic;
+  font-size: 0.78rem;
+}
+
+.gigantic-heading {
+  font-family: "Comic Sans MS", "Arial Black", cursive, sans-serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  color: #9a3412;
+  text-shadow: 2px 2px 0 #fed7aa;
+  transform: rotate(-0.6deg);
+}
+
+.gigantic-sub {
+  font-family: "Times New Roman", serif;
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+  letter-spacing: 0.01em;
+}
+
+.chaos-subtitle {
+  margin: -6px 0 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #57534e;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.hero-jump-btn {
+  text-decoration: none;
+  background: #1f6f4a;
+  color: #ffffff;
+  border-color: #14532d;
+  font-family: "Comic Sans MS", cursive;
+}
+
+.rotating-mini,
+.rotating-star {
+  display: inline-block;
+  animation: gentleWobbleSpin 7s linear infinite;
+}
+
+/* Hover Bounce for Buttons */
+button:hover,
+.action-card:hover,
+.preset-task-btn:hover {
+  animation: buttonBounce 0.42s ease;
+}
+
+/* Left Column: Ridiculous Productivity Counter & Awkward Cards */
+.counter-disaster-card {
+  background: linear-gradient(145deg, #fffbeb 0%, #fff7ed 100%);
+  border: 4px dashed #ea580c;
+  border-radius: 18px 4px 18px 8px;
+  padding: 16px;
+  box-shadow: 6px 6px 0 #1f2937;
+  transform: rotate(-0.8deg);
+  transition: transform 0.25s ease;
+}
+.counter-disaster-card:hover {
+  transform: rotate(0deg) scale(1.015);
+}
+
+.counter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Comic Sans MS", cursive;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #7c2d12;
+  margin-bottom: 8px;
+}
+
+.counter-percent-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.counter-percent {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 2.35rem;
+  font-weight: 900;
+  color: #dc2626;
+  line-height: 1;
+  text-shadow: 2px 2px 0 #fde047;
+}
+
+.counter-rank {
+  font-family: "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  background: #fef08a;
+  color: #451a03;
+  padding: 3px 8px;
+  border: 2px solid #b45309;
+  border-radius: 999px;
+}
+
+.counter-progress-track {
+  height: 14px;
+  background: #e5e7eb;
+  border: 2px solid #1f2937;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0 12px;
+}
+
+.counter-progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    #22c55e,
+    #22c55e 10px,
+    #f97316 10px,
+    #f97316 20px
+  );
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.counter-mini-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stat-skew-1 { border: 2px solid #ea580c; transform: rotate(-1.2deg); }
+.stat-skew-2 { border: 2px dotted #dc2626; transform: rotate(1deg); }
+.stat-skew-3 { border: 2px double #16a34a; transform: rotate(-0.8deg); }
+
+.awkward-card-1 {
+  border: 3px solid #ea580c;
+  box-shadow: 5px 5px 0 #fbbf24;
+  font-family: "Comic Sans MS", cursive;
+}
+.awkward-card-2 {
+  border: 3px dashed #dc2626;
+  box-shadow: -4px 6px 0 #1f2937;
+  margin-left: 6px;
+  font-family: "Times New Roman", serif;
+}
+.awkward-card-3 {
+  border: 4px double #1f6f4a;
+  box-shadow: 4px 6px 0 #ea580c;
+  margin-right: 6px;
+  font-family: Arial, sans-serif;
+}
+
+/* Center Column: Task Command Center */
+.task-command-center {
+  border: 3px solid #1f2937;
+  box-shadow: 8px 8px 0 #ea580c;
+  border-radius: 14px 24px 10px 20px;
+}
+
+.reaction-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fef9c3;
+  border: 2px dashed #ca8a04;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-family: "Comic Sans MS", "Plus Jakarta Sans", cursive;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #713f12;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.reaction-banner.pop {
+  animation: bannerPop 0.45s ease;
+}
+.reaction-emoji {
+  font-size: 1.3rem;
+}
+
+.task-add-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+
+.task-input {
+  flex: 1 1 220px;
+  padding: 12px 14px;
+  border: 3px solid #1f2937;
+  border-radius: 8px 14px 6px 12px;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #fffdf7;
+  color: #111827;
+  outline: none;
+  box-shadow: 3px 3px 0 #fdba74;
+}
+.task-input:focus {
+  border-color: #ea580c;
+  box-shadow: 4px 4px 0 #ea580c;
+}
+
+.task-priority-select {
+  padding: 10px 12px;
+  border: 2px dashed #ea580c;
+  border-radius: 8px;
+  background: #fff7ed;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: #7c2d12;
+  cursor: pointer;
+}
+
+.btn-add-task {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #ea580c, #dc2626);
+  color: #ffffff;
+  border: 3px solid #1f2937;
+  border-radius: 12px 4px 12px 4px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #fde047;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-add-task:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #fde047;
+}
+
+.task-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px dotted #d6d3d1;
+}
+
+.task-filter-tabs {
+  margin-bottom: 0;
+}
+
+.btn-clear-completed {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #dc2626;
+  border-radius: 6px 14px 6px 14px;
+  padding: 6px 12px;
+  font-family: "Times New Roman", serif;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #1f2937;
+}
+.btn-clear-completed:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* Task List & Cards */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.task-list.is-switching {
+  opacity: 0.35;
+  transform: translateY(4px);
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  background: #ffffff;
+  border: 2px solid #1f2937;
+  border-radius: 10px 18px 8px 14px;
+  box-shadow: 4px 4px 0 #fed7aa;
+  animation: taskDramaticEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.2s ease;
+}
+.task-card:nth-child(odd) {
+  border-style: solid;
+  transform: rotate(-0.35deg);
+}
+.task-card:nth-child(even) {
+  border-style: dashed;
+  border-color: #ea580c;
+  box-shadow: -3px 4px 0 #1f6f4a;
+  transform: rotate(0.35deg);
+}
+.task-card:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.task-card.is-completed {
+  background: #f0fdf4;
+  border-color: #16a34a;
+  box-shadow: 4px 4px 0 #bbf7d0;
+}
+.task-card.just-celebrated {
+  animation: taskCelebrate 0.65s ease;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-toggle-btn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2.5px solid #1f2937;
+  background: #fffaf0;
+  color: #166534;
+  font-size: 1rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.task-card.is-completed .task-toggle-btn {
+  background: #22c55e;
+  color: #ffffff;
+  border-color: #14532d;
+}
+
+.task-meta-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.task-title {
+  display: block;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #18181b;
+  word-break: break-word;
+}
+.task-card.is-completed .task-title {
+  text-decoration: line-through;
+  color: #6b7280;
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+}
+
+.task-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.priority-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: "Comic Sans MS", cursive;
+}
+.priority-urgent { background: #fee2e2; color: #b91c1c; border: 1px solid #ef4444; }
+.priority-normal { background: #ffedd5; color: #9a3412; border: 1px solid #fb923c; }
+.priority-later { background: #e0f2fe; color: #075985; border: 1px solid #38bdf8; }
+
+.task-time {
+  font-size: 0.72rem;
+  color: #71717a;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.task-undo-label {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1.5px solid #d97706;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.task-delete-btn {
+  background: #fff1f2;
+  color: #be123c;
+  border: 2px solid #e11d48;
+  border-radius: 8px 4px 10px 4px;
+  padding: 5px 10px;
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.task-delete-btn:hover {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.task-empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  background: #fffaf2;
+  border: 2px dashed #fdba74;
+  border-radius: 12px;
+  font-family: "Comic Sans MS", cursive;
+  color: #7c2d12;
+}
+.empty-emoji {
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+}
+
+/* Right Column: Motivation & Surprise Buttons */
+.btn-ridiculous-big {
+  padding: 18px 16px;
+  border: 3px solid #1f2937;
+  box-shadow: 5px 5px 0 #fde047;
+  font-family: "Comic Sans MS", cursive;
+  transform: rotate(-0.8deg);
+}
+.btn-ridiculous-tilted {
+  padding: 14px 16px;
+  border: 3px dashed #fde047;
+  box-shadow: -4px 5px 0 #1f2937;
+  font-family: "Times New Roman", serif;
+  transform: rotate(0.9deg);
+}
+
+.motivation-quote-box {
+  background: #fffef0;
+  border: 3px double #ea580c;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 4px 4px 0 #cbd5e1;
+}
+.quote-tag {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #c2410c;
+  margin-bottom: 4px;
+}
+.motivation-quote-box p {
+  margin: 0;
+  font-family: "Times New Roman", Georgia, serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.preset-task-btn {
+  text-align: left;
+  font-family: inherit;
+  border: 2px solid #1f2937;
+  box-shadow: 4px 4px 0 #fdba74;
+}
+
+.footer-tagline-highlight {
+  font-family: "Comic Sans MS", cursive;
+  color: #fde047 !important;
+  font-size: 1rem !important;
+  font-weight: 700;
+}
+
+/* Surprise Me Harmless Chaos Effects */
+body.chaos-disco {
+  animation: discoFlash 1.4s ease;
+}
+body.chaos-comic * {
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif !important;
+}
+.up-emblem.barrel-roll {
+  animation: barrelRoll 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Extra Keyframes */
+@keyframes buttonBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-4px) scale(1.03); }
+  75% { transform: translateY(1px) scale(0.99); }
+}
+
+@keyframes taskDramaticEnter {
+  0% { opacity: 0; transform: scale(0.86) translateY(16px) rotate(-2deg); }
+  70% { opacity: 1; transform: scale(1.02) translateY(-2px) rotate(0.5deg); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes taskCelebrate {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.04) rotate(1deg); background: #dcfce7; }
+  70% { transform: scale(0.99) rotate(-0.6deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bannerPop {
+  0% { transform: scale(0.97); }
+  50% { transform: scale(1.025); background: #fef08a; }
+  100% { transform: scale(1); }
+}
+
+@keyframes emojiFloatDrift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-28px) rotate(14deg); }
+}
+
+@keyframes gentleWobbleSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes discoFlash {
+  0%, 100% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(45deg); }
+}
+
+@keyframes barrelRoll {
+  from { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.18); }
+  to { transform: rotate(360deg) scale(1); }
+}
+
+@media (max-width: 680px) {
+  .task-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .task-actions {
+    align-self: flex-end;
+  }
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

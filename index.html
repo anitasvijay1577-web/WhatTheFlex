@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>State Portal | Government of Uttar Pradesh</title>
+  <title>UI-Saster | Task Management State Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,7 +14,19 @@
 </head>
 <body>
   <!-- Skip link for accessibility -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to Task Chaos</a>
+
+  <!-- Non-blocking Confetti Canvas & Floating Background Emojis -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="floating-emoji-layer" aria-hidden="true">
+    <span>📝</span>
+    <span>🔥</span>
+    <span>☕</span>
+    <span>💀</span>
+    <span>⏰</span>
+    <span>✨</span>
+    <span>🤡</span>
+  </div>
 
   <!-- Top Utility Bar -->
   <div class="top-utility-bar" role="region" aria-label="Utility and Accessibility Bar">
@@ -22,12 +34,12 @@
       <div class="utility-left">
         <span class="gov-india-tag" data-i18n="govTag">
           <span class="tricolor-dot" aria-hidden="true"></span>
-          Official State Portal • Uttar Pradesh
+          Official Dept. of Questionable Productivity • UI-Saster
         </span>
       </div>
       <div class="utility-right">
         <div class="utility-icons" aria-label="Accessibility tools">
-          <button type="button" class="util-icon-btn" id="skipBtn" title="Skip to Main Content" aria-label="Skip to Main Content">
+          <button type="button" class="util-icon-btn" id="skipBtn" title="Skip to Task Manager" aria-label="Skip to Main Content">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 5v14M5 12l7 7 7-7"/>
             </svg>
@@ -75,19 +87,19 @@
         <button type="button" class="util-badge-btn btn-hindi" id="langToggleBtn">
           हिन्दी संस्करण
         </button>
-        <button type="button" class="util-badge-btn btn-bhashini" id="bhashiniBtn" title="Bhashini Multilingual Translation">
+        <button type="button" class="util-badge-btn btn-bhashini" id="bhashiniBtn" title="Bhashini Panic Translator">
           Bhashini
         </button>
         <button type="button" class="util-badge-btn btn-plantation" id="plantationBtn">
-          वृक्षारोपण महा अभियान 2025
+          🔥 टास्क महा अभियान 2025
         </button>
 
         <form class="top-search-form" id="portalSearchForm" role="search">
           <input
             type="search"
             id="portalSearchInput"
-            placeholder="Search"
-            aria-label="Search State Portal"
+            placeholder="Search tasks or chaos..."
+            aria-label="Search Tasks and Portal"
             autocomplete="off"
           />
           <button type="submit" aria-label="Submit search">
@@ -105,9 +117,9 @@
   <!-- Main Navigation Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand-lockup" aria-label="State Portal, Government of Uttar Pradesh">
-        <!-- Custom SVG UP Government Emblem -->
-        <svg class="up-emblem" viewBox="0 0 100 100" width="54" height="54" aria-hidden="true">
+      <a href="#top" class="brand-lockup" aria-label="UI-Saster Task Portal">
+        <!-- Custom SVG UI-Saster State Emblem -->
+        <svg class="up-emblem spin-badge" id="brandEmblem" viewBox="0 0 100 100" width="58" height="58" aria-hidden="true">
           <defs>
             <linearGradient id="emblemGold" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#f59e0b"/>
@@ -116,22 +128,17 @@
           </defs>
           <circle cx="50" cy="50" r="46" fill="#fffaf0" stroke="url(#emblemGold)" stroke-width="3.5"/>
           <circle cx="50" cy="50" r="38" fill="none" stroke="#c2590a" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <!-- Confluence rivers -->
           <path d="M26 30 Q50 56 74 30" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
           <path d="M50 22 L50 74" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Bow & Arrow -->
           <path d="M34 28 Q50 18 66 28" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M50 18 L50 38 M46 22 L50 16 L54 22" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
-          <!-- Twin Fishes -->
           <path d="M30 48 C24 54, 24 66, 36 70 C32 62, 32 54, 30 48 Z" fill="#ea580c"/>
           <path d="M70 48 C76 54, 76 66, 64 70 C68 62, 68 54, 70 48 Z" fill="#ea580c"/>
-          <!-- Star -->
-          <polygon points="50,42 52,47 57,47 53,50 54.5,55 50,52 45.5,55 47,50 43,47 48,47" fill="#d97706"/>
-          <text x="50" y="84" text-anchor="middle" font-size="7.2" font-weight="700" fill="#7c2d12" font-family="Noto Sans Devanagari, sans-serif">उत्तर प्रदेश सरकार</text>
+          <polygon points="50,39 53,46 60,46 54,50 56,57 50,53 44,57 46,50 40,46 47,46" fill="#d97706"/>
+          <text x="50" y="84" text-anchor="middle" font-size="7.4" font-weight="800" fill="#7c2d12" font-family="Comic Sans MS, cursive">UI-SASTER</text>
         </svg>
         <div class="brand-text">
-          <span class="brand-title" data-i18n="portalTitle">STATE PORTAL</span>
-          <span class="brand-subtitle" data-i18n="portalSub">GOVERNMENT OF UTTAR PRADESH</span>
+          <span class="brand-title chaos-title" data-i18n="portalTitle">UI-Saster 🤡</span>
+          <span class="brand-subtitle" data-i18n="portalSub">Making productivity unnecessarily complicated since today.</span>
         </div>
       </a>
 
@@ -146,68 +153,46 @@
           </li>
           <li class="nav-item has-dropdown">
             <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
-              <span data-i18n="navAbout">ABOUT US</span> <span class="caret">▾</span>
+              <span data-i18n="navAbout">TASK VAULT</span> <span class="caret">▾</span>
             </button>
             <ul class="dropdown-menu">
-              <li><a href="#overview">History &amp; Heritage</a></li>
-              <li><a href="#overview">State Profile &amp; Geography</a></li>
-              <li><a href="#overview">State Symbols</a></li>
-              <li><a href="#initiatives">Districts of UP (75)</a></li>
+              <li><a href="#task-manager">Add New Victim</a></li>
+              <li><a href="#overview">Productivity Counter</a></li>
+              <li><a href="#services">One-Click Chore Presets</a></li>
             </ul>
           </li>
           <li class="nav-item has-dropdown">
             <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
-              <span data-i18n="navGov">GOVERNMENT</span> <span class="caret">▾</span>
+              <span data-i18n="navGov">PANIC DEPT</span> <span class="caret">▾</span>
             </button>
             <ul class="dropdown-menu">
-              <li><a href="#leadership">Hon'ble Governor</a></li>
-              <li><a href="#leadership">Hon'ble Chief Minister</a></li>
-              <li><a href="#leadership">Council of Ministers</a></li>
-              <li><a href="#services">Departments Directory</a></li>
+              <li><a href="#leadership">Ministers of Delay</a></li>
+              <li><a href="#motivationBtn">Give Me Motivation</a></li>
+              <li><a href="#surpriseBtn">Surprise Button</a></li>
             </ul>
           </li>
           <li class="nav-item has-dropdown">
             <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
-              <span data-i18n="navServices">CITIZEN SERVICES</span> <span class="caret">▾</span>
+              <span data-i18n="navServices">QUICK EXCUSES</span> <span class="caret">▾</span>
             </button>
             <ul class="dropdown-menu">
-              <li><a href="#services">e-District Services</a></li>
-              <li><a href="#services">Bhulekh Land Records</a></li>
-              <li><a href="#services">CM Helpline 1076</a></li>
-              <li><a href="#services">Jan Sunwai (IGRS)</a></li>
-            </ul>
-          </li>
-          <li class="nav-item has-dropdown">
-            <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
-              <span data-i18n="navInvest">INVEST</span> <span class="caret">▾</span>
-            </button>
-            <ul class="dropdown-menu">
-              <li><a href="#initiatives">Nivesh Mitra Portal</a></li>
-              <li><a href="#initiatives">Invest UP &amp; Policies</a></li>
-              <li><a href="#initiatives">ODOP (One District One Product)</a></li>
-            </ul>
-          </li>
-          <li class="nav-item has-dropdown">
-            <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
-              <span data-i18n="navNotice">NOTICE BOARD</span> <span class="caret">▾</span>
-            </button>
-            <ul class="dropdown-menu">
-              <li><a href="#notices-section">E-Sandesh Archives</a></li>
-              <li><a href="#notices-section">Government Orders (GO)</a></li>
-              <li><a href="#notices-section">Press Releases &amp; Tenders</a></li>
+              <li><a href="#services">Instant Task Templates</a></li>
+              <li><a href="#helpline-card">Panic Helpline 1076</a></li>
             </ul>
           </li>
           <li class="nav-item">
-            <a href="#kanoon" class="nav-link" data-i18n="navKanoon">UP KANOON</a>
+            <a href="#notices-section" class="nav-link" data-i18n="navNotice">NOTICE BOARD</a>
+          </li>
+          <li class="nav-item">
+            <a href="#initiatives" class="nav-link" data-i18n="navKanoon">TASK LAWS</a>
           </li>
           <li class="nav-item has-dropdown">
             <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
-              <span data-i18n="navContact">CONTACT US</span> <span class="caret">▾</span>
+              <span data-i18n="navContact">HELP!!</span> <span class="caret">▾</span>
             </button>
             <ul class="dropdown-menu dropdown-right">
-              <li><a href="#footer">Secretariat Directory</a></li>
-              <li><a href="#helpline-card">CM Helpline (1076)</a></li>
-              <li><a href="#footer">Feedback &amp; Grievance</a></li>
+              <li><a href="#helpline-card">CM Panic Helpline (1076)</a></li>
+              <li><a href="#footer">Blame Management</a></li>
             </ul>
           </li>
         </ul>
@@ -216,8 +201,7 @@
   </header>
 
   <!-- Hero Section with Animated Parchment Scroll Carousel -->
-  <section class="hero-section" id="top" aria-label="Featured Campaigns">
-    <!-- Animated Flowing Saffron Silk Backdrop -->
+  <section class="hero-section" id="top" aria-label="Featured Chaos Campaigns">
     <div class="hero-backdrop" aria-hidden="true">
       <svg class="silk-waves" viewBox="0 0 1440 440" preserveAspectRatio="none">
         <defs>
@@ -240,12 +224,10 @@
     </div>
 
     <div class="container hero-stage">
-      <!-- Carousel Slides Container -->
       <div class="hero-carousel" id="heroCarousel">
-        <!-- SLIDE 1: Yogi Ki Paati (Faithful recreation of screenshot) -->
+        <!-- SLIDE 1: UI-Saster Scroll -->
         <article class="hero-slide is-active" data-slide="0" aria-hidden="false">
           <div class="parchment-scroll scroll-unfurl">
-            <!-- Left & Right Scroll Rollers -->
             <div class="scroll-roller roller-left" aria-hidden="true">
               <div class="roller-cap top"></div>
               <div class="roller-cap bottom"></div>
@@ -255,15 +237,13 @@
               <div class="roller-cap bottom"></div>
             </div>
 
-            <!-- Scroll Paper Content -->
             <div class="scroll-paper">
               <div class="scroll-grid">
-                <!-- Left Column: Title + Student Scene -->
+                <!-- Left Column -->
                 <div class="scroll-left-col">
                   <div class="paati-header">
                     <h1 class="paati-title">
-                      योगी की पाती
-                      <!-- Animated Pen Drawing Swirl -->
+                      UI-Saster पाती
                       <span class="animated-pen-wrap" aria-hidden="true">
                         <svg class="pen-swirl" viewBox="0 0 120 42" width="110" height="38">
                           <path class="swirl-stroke" d="M8,32 Q36,24 58,30 T106,20" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/>
@@ -274,12 +254,11 @@
                         </svg>
                       </span>
                     </h1>
-                    <p class="paati-tagline">संकल्प • संवाद • संवेदना</p>
+                    <p class="paati-tagline">संकल्प • टालमटोल • संवेदना (Panic • Delay • Conquer)</p>
                   </div>
 
-                  <!-- Illustrated Student Mobile vs Books Card -->
                   <div class="student-illustration-card">
-                    <svg viewBox="0 0 340 165" class="student-svg" role="img" aria-label="Students encouraged to choose books over excessive mobile phone usage">
+                    <svg viewBox="0 0 340 165" class="student-svg" role="img" aria-label="Citizens ignoring tasks by scrolling on phones">
                       <defs>
                         <linearGradient id="skyBg" x1="0%" y1="0%" x2="100%" y2="100%">
                           <stop offset="0%" stop-color="#dbeafe"/>
@@ -287,51 +266,41 @@
                         </linearGradient>
                       </defs>
                       <rect x="4" y="4" width="332" height="157" rx="12" fill="url(#skyBg)" stroke="#f59e0b" stroke-width="2"/>
-                      <!-- Study desk background -->
                       <rect x="20" y="95" width="95" height="45" rx="6" fill="#fed7aa"/>
                       <rect x="26" y="88" width="42" height="8" rx="2" fill="#ffffff" stroke="#94a3b8"/>
-                      <!-- Student at desk -->
                       <circle cx="55" cy="70" r="11" fill="#f1c27d"/>
                       <path d="M44 68 Q55 54 66 68" fill="#1e293b"/>
                       <path d="M40 95 C40 82, 70 82, 70 95 Z" fill="#2563eb"/>
-                      <!-- Warning triangle -->
                       <g class="float-warning">
                         <polygon points="82,24 102,58 62,58" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
                         <rect x="80" y="34" width="4" height="12" rx="2" fill="#7c2d12"/>
                         <circle cx="82" cy="51" r="2.2" fill="#7c2d12"/>
                       </g>
-                      <!-- Calendar / Clock -->
                       <rect x="135" y="22" width="58" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
                       <rect x="135" y="22" width="58" height="12" rx="5" fill="#ef4444"/>
-                      <line x1="145" y1="42" x2="183" y2="42" stroke="#cbd5e1" stroke-width="2"/>
-                      <line x1="145" y1="52" x2="176" y2="52" stroke="#cbd5e1" stroke-width="2"/>
-                      <!-- Foreground kids with phones & books -->
-                      <!-- Boy -->
+                      <text x="164" y="51" text-anchor="middle" font-size="10" font-weight="800" fill="#ef4444">DUE!</text>
                       <circle cx="155" cy="82" r="16" fill="#e0ac69"/>
                       <path d="M139 78 Q155 58 171 78" fill="#0f172a"/>
                       <path d="M130 148 C130 106, 180 106, 180 148 Z" fill="#dc2626"/>
                       <rect x="148" y="106" width="16" height="24" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-                      <!-- Girl -->
                       <circle cx="222" cy="85" r="15" fill="#f1c27d"/>
                       <path d="M206 82 Q222 60 238 84 L240 105 L204 105 Z" fill="#1e293b"/>
                       <path d="M198 148 C198 108, 246 108, 246 148 Z" fill="#1d4ed8"/>
                       <rect x="213" y="108" width="16" height="22" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-                      <!-- Open Book & Stack -->
                       <g class="book-glow">
                         <path d="M175 138 Q202 126 226 138 L226 154 Q202 142 175 154 Z" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
                         <path d="M226 138 Q250 126 276 138 L276 154 Q250 142 226 154 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
                       </g>
-                      <!-- Sparkle stars -->
                       <circle cx="295" cy="48" r="4" fill="#f59e0b"/>
                       <circle cx="310" cy="65" r="2.5" fill="#ef4444"/>
                     </svg>
                   </div>
                 </div>
 
-                <!-- Center: Golden 50+ सप्ताह Lotus Sunburst Badge -->
+                <!-- Center Lotus Sunburst Badge -->
                 <div class="scroll-center-badge">
                   <div class="lotus-badge-wrap">
-                    <svg class="lotus-badge-svg" viewBox="0 0 220 220" width="195" height="195" role="img" aria-label="50 plus weeks milestone">
+                    <svg class="lotus-badge-svg" viewBox="0 0 220 220" width="190" height="190" role="img" aria-label="99 plus excuses badge">
                       <defs>
                         <radialGradient id="goldCenter" cx="50%" cy="45%" r="55%">
                           <stop offset="0%" stop-color="#fef08a"/>
@@ -344,7 +313,6 @@
                           <stop offset="100%" stop-color="#991b1b"/>
                         </linearGradient>
                       </defs>
-                      <!-- Rotating outer rays -->
                       <g class="lotus-rays" transform-origin="110 110">
                         <polygon points="110,4 122,40 98,40" fill="#f59e0b" opacity="0.65"/>
                         <polygon points="110,216 122,180 98,180" fill="#f59e0b" opacity="0.65"/>
@@ -355,7 +323,6 @@
                         <polygon points="35,185 52,154 66,168" fill="#fb923c" opacity="0.6"/>
                         <polygon points="185,185 154,168 168,154" fill="#fb923c" opacity="0.6"/>
                       </g>
-                      <!-- Lotus Petals -->
                       <g stroke="#fde047" stroke-width="2">
                         <ellipse cx="110" cy="48" rx="22" ry="38" fill="url(#petalGrad)"/>
                         <ellipse cx="110" cy="172" rx="22" ry="38" fill="url(#petalGrad)"/>
@@ -366,13 +333,11 @@
                         <ellipse cx="66" cy="154" rx="24" ry="36" transform="rotate(45 66 154)" fill="url(#petalGrad)"/>
                         <ellipse cx="154" cy="154" rx="24" ry="36" transform="rotate(-45 154 154)" fill="url(#petalGrad)"/>
                       </g>
-                      <!-- Center Golden Medallion -->
                       <circle cx="110" cy="110" r="56" fill="url(#goldCenter)" stroke="#fef08a" stroke-width="4"/>
                       <circle cx="110" cy="110" r="49" fill="none" stroke="#92400e" stroke-width="1.5" stroke-dasharray="4 3"/>
-                      <text x="104" y="114" text-anchor="middle" font-size="48" font-weight="800" fill="#7c2d12" font-family="Plus Jakarta Sans, sans-serif">50</text>
-                      <text x="142" y="102" text-anchor="middle" font-size="26" font-weight="800" fill="#b91c1c" font-family="Plus Jakarta Sans, sans-serif">+</text>
-                      <text x="110" y="139" text-anchor="middle" font-size="20" font-weight="800" fill="#451a03" font-family="Noto Sans Devanagari, sans-serif">सप्ताह</text>
-                      <!-- Animated Diyas at bottom -->
+                      <text x="102" y="114" text-anchor="middle" font-size="42" font-weight="800" fill="#7c2d12" font-family="Comic Sans MS, cursive">50</text>
+                      <text x="140" y="102" text-anchor="middle" font-size="26" font-weight="800" fill="#b91c1c" font-family="Comic Sans MS, cursive">+</text>
+                      <text x="110" y="139" text-anchor="middle" font-size="16" font-weight="800" fill="#451a03" font-family="Noto Sans Devanagari, sans-serif">टास्क बाकी</text>
                       <g class="diya-group">
                         <path d="M72 152 Q82 162 92 152 Z" fill="#9a3412"/>
                         <ellipse class="diya-flame" cx="82" cy="147" rx="3.5" ry="6" fill="#fef08a"/>
@@ -383,23 +348,22 @@
                   </div>
                 </div>
 
-                <!-- Right-Center: Quote & Signature -->
+                <!-- Right-Center Quote & Actions -->
                 <div class="scroll-quote-col">
                   <div class="quote-top-badges">
-                    <span class="badge-utsav">उत्सव<br/>प्रदेश</span>
+                    <span class="badge-utsav rotating-mini">CHAOS<br/>DEPT</span>
                     <span class="badge-seal" aria-hidden="true">
                       <svg viewBox="0 0 40 40" width="38" height="38">
                         <circle cx="20" cy="20" r="18" fill="#ea580c" stroke="#fed7aa" stroke-width="2"/>
                         <circle cx="20" cy="20" r="13" fill="none" stroke="#fff7ed" stroke-width="1"/>
-                        <path d="M12 18 Q20 26 28 18" fill="none" stroke="#fff" stroke-width="1.5"/>
-                        <path d="M20 11 L20 28" stroke="#fff" stroke-width="1.5"/>
+                        <text x="20" y="24" text-anchor="middle" font-size="14" fill="#fff">⚡</text>
                       </svg>
                     </span>
                   </div>
 
                   <blockquote class="paati-quote">
                     <span class="q-mark open" aria-hidden="true">“</span>
-                    बच्चों, मोबाइल आपका मूल्यवान समय चुरा लेता है और आपको पता ही नहीं चलता। इसके स्थान पर कोई रुचि विकसित करें। पुस्तकों से मित्रता करें।
+                    बच्चों, टालमटोल आपका मूल्यवान समय चुरा लेता है... पर ठीक है, कम से कम यहाँ एक टास्क तो लिख ही दो।
                     <span class="q-mark close" aria-hidden="true">”</span>
                   </blockquote>
 
@@ -407,18 +371,20 @@
                     <svg class="sig-stroke" viewBox="0 0 150 38" width="130" height="32" aria-hidden="true">
                       <path d="M8,28 C18,8 22,28 32,20 C42,12 46,26 58,22 C74,17 95,24 138,16" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
                     </svg>
-                    <p class="sig-name">योगी आदित्यनाथ</p>
+                    <p class="sig-name">श्री टास्क अधिकारी (UI-Saster)</p>
                   </div>
 
-                  <button type="button" class="read-paati-btn" id="openPaatiModal">
-                    <span>Read Full Letter</span>
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <path d="M5 12h14M13 5l7 7-7 7"/>
-                    </svg>
-                  </button>
+                  <div class="hero-cta-row">
+                    <button type="button" class="read-paati-btn" id="openPaatiModal">
+                      <span>📜 Read Decree</span>
+                    </button>
+                    <a href="#task-manager" class="read-paati-btn hero-jump-btn">
+                      <span>⚡ Go Add Tasks</span>
+                    </a>
+                  </div>
                 </div>
 
-                <!-- Far Right: Illustrated Signing Scene -->
+                <!-- Far Right Illustrated Official Signing Endless Tasks -->
                 <div class="scroll-cm-col" aria-hidden="true">
                   <svg viewBox="0 0 220 230" class="cm-illustration">
                     <defs>
@@ -427,25 +393,17 @@
                         <stop offset="100%" stop-color="#ea580c"/>
                       </linearGradient>
                     </defs>
-                    <!-- Chair back -->
                     <rect x="64" y="40" width="92" height="90" rx="18" fill="#78350f" stroke="#451a03" stroke-width="3"/>
-                    <!-- Torso in saffron attire -->
                     <path d="M42 158 C46 108, 174 108, 178 158 Z" fill="url(#saffronRobe)" stroke="#c2410c" stroke-width="2"/>
                     <path d="M92 114 L110 142 L128 114" fill="none" stroke="#fed7aa" stroke-width="2.5"/>
-                    <!-- Head -->
                     <circle cx="110" cy="76" r="28" fill="#eab38c"/>
-                    <ellipse cx="110" cy="68" rx="22" ry="12" fill="#e5a97e" opacity="0.4"/>
-                    <!-- Eyes & Tilak -->
                     <rect x="108.5" y="60" width="3" height="10" rx="1" fill="#dc2626"/>
-                    <circle cx="99" cy="74" r="2.2" fill="#1e293b"/>
-                    <circle cx="121" cy="74" r="2.2" fill="#1e293b"/>
+                    <circle cx="99" cy="74" r="2.4" fill="#1e293b"/>
+                    <circle cx="121" cy="74" r="2.4" fill="#1e293b"/>
                     <path d="M102 88 Q110 92 118 88" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round"/>
-                    <!-- Desk -->
                     <polygon points="10,162 210,162 220,226 0,226" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
-                    <!-- Papers on Desk -->
                     <polygon points="44,174 118,170 132,208 52,214" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
                     <polygon points="124,182 178,178 186,210 132,214" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                    <!-- Writing Hand & Pen -->
                     <g class="writing-hand">
                       <path d="M52 146 L76 184" stroke="url(#saffronRobe)" stroke-width="16" stroke-linecap="round"/>
                       <circle cx="78" cy="186" r="8" fill="#eab38c"/>
@@ -458,7 +416,7 @@
           </div>
         </article>
 
-        <!-- SLIDE 2: Vriksharopan Maha Abhiyan 2025 -->
+        <!-- SLIDE 2: Task Plantation Drive -->
         <article class="hero-slide" data-slide="1" aria-hidden="true">
           <div class="parchment-scroll">
             <div class="scroll-roller roller-left" aria-hidden="true"><div class="roller-cap top"></div><div class="roller-cap bottom"></div></div>
@@ -466,25 +424,25 @@
             <div class="scroll-paper slide-green-paper">
               <div class="alt-slide-grid">
                 <div class="alt-slide-content">
-                  <span class="slide-kicker">हरित उत्तर प्रदेश • स्वच्छ उत्तर प्रदेश</span>
-                  <h2 class="alt-slide-title">वृक्षारोपण महा अभियान 2025</h2>
+                  <span class="slide-kicker">🌱 हरित टालमटोल • स्वच्छ डेस्क</span>
+                  <h2 class="alt-slide-title">टास्क-रोपण महा अभियान 2025</h2>
                   <p class="alt-slide-desc">
-                    Over <strong>35+ Crore Saplings</strong> planted across 75 districts with Geo-Tagging &amp; citizen participation — building a greener, climate-resilient Uttar Pradesh.
+                    Planting <strong>35+ Crore Tasks</strong> into your backlog while completing approximately 3 of them. Every single task is saved permanently in <code>localStorage</code> so it can haunt you forever!
                   </p>
                   <div class="alt-slide-stats">
-                    <div class="mini-stat"><strong>35+ Cr</strong><span>Saplings Planted</span></div>
-                    <div class="mini-stat"><strong>75</strong><span>Districts Covered</span></div>
-                    <div class="mini-stat"><strong>100%</strong><span>Geo-Tagged</span></div>
+                    <div class="mini-stat"><strong>100%</strong><span>Local Storage</span></div>
+                    <div class="mini-stat"><strong>0%</strong><span>Judgment Free</span></div>
+                    <div class="mini-stat"><strong>∞</strong><span>Chaos Energy</span></div>
                   </div>
                 </div>
                 <div class="alt-slide-visual" aria-hidden="true">
-                  <svg viewBox="0 0 260 200" width="240" height="185">
+                  <svg viewBox="0 0 260 200" width="230" height="180">
                     <circle cx="130" cy="100" r="86" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
                     <path d="M130 165 L130 75" stroke="#78350f" stroke-width="10" stroke-linecap="round"/>
                     <circle cx="130" cy="65" r="36" fill="#22c55e"/>
                     <circle cx="96" cy="88" r="28" fill="#16a34a"/>
                     <circle cx="164" cy="88" r="28" fill="#15803d"/>
-                    <path d="M55 166 Q130 150 205 166" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+                    <text x="130" y="72" text-anchor="middle" font-size="24">📋</text>
                   </svg>
                 </div>
               </div>
@@ -492,7 +450,7 @@
           </div>
         </article>
 
-        <!-- SLIDE 3: Nivesh & Vikas / Digital UP -->
+        <!-- SLIDE 3: One Trillion Excuses Vision -->
         <article class="hero-slide" data-slide="2" aria-hidden="true">
           <div class="parchment-scroll">
             <div class="scroll-roller roller-left" aria-hidden="true"><div class="roller-cap top"></div><div class="roller-cap bottom"></div></div>
@@ -500,23 +458,21 @@
             <div class="scroll-paper slide-gold-paper">
               <div class="alt-slide-grid">
                 <div class="alt-slide-content">
-                  <span class="slide-kicker">उद्यम • एक्सप्रेसवे • डिजिटल सुशासन</span>
-                  <h2 class="alt-slide-title">विकसित उत्तर प्रदेश — One Trillion Dollar Vision</h2>
+                  <span class="slide-kicker">⚡ एक्सप्रेसवे से तेज़ बहाने</span>
+                  <h2 class="alt-slide-title">विकसित बहाने — One Trillion Excuses Vision</h2>
                   <p class="alt-slide-desc">
-                    Single-window clearances via <strong>Nivesh Mitra</strong>, world-class expressway connectivity, ODOP artisans, and 450+ online citizen services.
+                    Need emotional support before checking off one email? Smash <strong>GIVE ME MOTIVATION</strong> or tempt fate with <strong>SURPRISE ME</strong>!
                   </p>
                   <div class="alt-slide-stats">
-                    <div class="mini-stat"><strong>450+</strong><span>Online Services</span></div>
-                    <div class="mini-stat"><strong>13</strong><span>Expressways</span></div>
-                    <div class="mini-stat"><strong>75</strong><span>ODOP Products</span></div>
+                    <div class="mini-stat"><strong>Confetti</strong><span>On Complete</span></div>
+                    <div class="mini-stat"><strong>Comic Sans</strong><span>Guaranteed</span></div>
+                    <div class="mini-stat"><strong>1076</strong><span>Panic Line</span></div>
                   </div>
                 </div>
                 <div class="alt-slide-visual" aria-hidden="true">
-                  <svg viewBox="0 0 260 200" width="240" height="185">
+                  <svg viewBox="0 0 260 200" width="230" height="180">
                     <circle cx="130" cy="100" r="86" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
-                    <path d="M40 150 L115 65 L145 65 L220 150 Z" fill="#334155"/>
-                    <line x1="130" y1="70" x2="130" y2="148" stroke="#facc15" stroke-width="4" stroke-dasharray="10 8"/>
-                    <circle cx="130" cy="48" r="14" fill="#f59e0b"/>
+                    <text x="130" y="114" text-anchor="middle" font-size="58">🤡</text>
                   </svg>
                 </div>
               </div>
@@ -560,18 +516,17 @@
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
             <path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm2.5-.2L12 11.4l7.5-5.6H4.5z"/>
           </svg>
-          <span class="jan-man-text" data-i18n="janMan">जन-मन का संदेश</span>
+          <span class="jan-man-text" data-i18n="janMan">जन-मन का टास्क संदेश</span>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
             <path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm2.5-.2L12 11.4l7.5-5.6H4.5z"/>
           </svg>
         </div>
 
         <div class="dipr-social">
-          <span class="dipr-label">सूचना एवं जनसम्पर्क विभाग, उत्तर प्रदेश</span>
+          <span class="dipr-label">सूचना एवं टालमटोल विभाग, UI-Saster</span>
           <div class="social-pills">
-            <a href="#footer" class="social-pill" aria-label="UPGovtOfficial YouTube">▶ UPGovtOfficial</a>
-            <a href="#footer" class="social-pill" aria-label="CMOUttarPradesh Facebook">f CMOUttarPradesh</a>
-            <a href="#footer" class="social-pill" aria-label="CMOfficeUP X">𝕏 CMOfficeUP</a>
+            <a href="#task-manager" class="social-pill">▶ ProcrastinateTV</a>
+            <a href="#helpline-card" class="social-pill">𝕏 @DeadlinePanic</a>
           </div>
         </div>
       </div>
@@ -580,7 +535,7 @@
   </section>
 
   <!-- Notices Continuous Ticker Bar -->
-  <section class="notices-ticker-bar" id="notices-section" aria-label="Latest Notices">
+  <section class="notices-ticker-bar" id="notices-section" aria-label="Latest Official Chaos Notices">
     <div class="container ticker-inner">
       <div class="ticker-label">
         <span class="pulse-dot" aria-hidden="true"></span>
@@ -588,26 +543,22 @@
       </div>
       <div class="ticker-viewport">
         <div class="ticker-track" id="tickerTrack">
-          <button type="button" class="ticker-item" data-notice="E-Sandesh – 08th October 2026">E-Sandesh – 08th October 2026</button>
+          <button type="button" class="ticker-item" data-notice="E-Sandesh – Putting 'Make To-Do List' on your To-Do List counts as 1 task">E-Sandesh – Putting "Make To-Do List" on your To-Do List counts as 1 task</button>
           <span class="ticker-sep">|</span>
-          <button type="button" class="ticker-item" data-notice="E-Sandesh – 01st October 2026">E-Sandesh – 01st October 2026</button>
+          <button type="button" class="ticker-item" data-notice="Alert – Deadline Extension Request #404 Rejected">Alert – Deadline Extension Request #404 Rejected</button>
           <span class="ticker-sep">|</span>
-          <button type="button" class="ticker-item" data-notice="E-Sandesh – 24th September 2026">E-Sandesh – 24th September 2026</button>
+          <button type="button" class="ticker-item" data-notice="Circular – Coffee reserves critically low across 75 districts">Circular – Coffee reserves critically low across 75 districts</button>
           <span class="ticker-sep">|</span>
-          <button type="button" class="ticker-item" data-notice="E-Sandesh – 17th September 2026">E-Sandesh – 17th September 2026</button>
+          <button type="button" class="ticker-item" data-notice="Notice – Mondays officially under investigation for crimes against joy">Notice – Mondays officially under investigation for crimes against joy</button>
           <span class="ticker-sep">|</span>
-          <button type="button" class="ticker-item" data-notice="E-Sandesh – 10th September 2026">E-Sandesh – 10th September 2026</button>
-          <span class="ticker-sep">|</span>
-          <!-- Duplicate for seamless infinite loop -->
-          <button type="button" class="ticker-item" data-notice="E-Sandesh – 08th October 2026" aria-hidden="true">E-Sandesh – 08th October 2026</button>
+          <!-- Duplicate for loop -->
+          <button type="button" class="ticker-item" data-notice="E-Sandesh – Putting 'Make To-Do List' on your To-Do List counts as 1 task" aria-hidden="true">E-Sandesh – Putting "Make To-Do List" on your To-Do List counts as 1 task</button>
           <span class="ticker-sep" aria-hidden="true">|</span>
-          <button type="button" class="ticker-item" data-notice="E-Sandesh – 01st October 2026" aria-hidden="true">E-Sandesh – 01st October 2026</button>
+          <button type="button" class="ticker-item" data-notice="Alert – Deadline Extension Request #404 Rejected" aria-hidden="true">Alert – Deadline Extension Request #404 Rejected</button>
           <span class="ticker-sep" aria-hidden="true">|</span>
-          <button type="button" class="ticker-item" data-notice="E-Sandesh – 24th September 2026" aria-hidden="true">E-Sandesh – 24th September 2026</button>
+          <button type="button" class="ticker-item" data-notice="Circular – Coffee reserves critically low across 75 districts" aria-hidden="true">Circular – Coffee reserves critically low across 75 districts</button>
           <span class="ticker-sep" aria-hidden="true">|</span>
-          <button type="button" class="ticker-item" data-notice="E-Sandesh – 17th September 2026" aria-hidden="true">E-Sandesh – 17th September 2026</button>
-          <span class="ticker-sep" aria-hidden="true">|</span>
-          <button type="button" class="ticker-item" data-notice="E-Sandesh – 10th September 2026" aria-hidden="true">E-Sandesh – 10th September 2026</button>
+          <button type="button" class="ticker-item" data-notice="Notice – Mondays officially under investigation for crimes against joy" aria-hidden="true">Notice – Mondays officially under investigation for crimes against joy</button>
         </div>
       </div>
     </div>
@@ -615,275 +566,291 @@
 
   <!-- Main Portal Content -->
   <main id="main-content" class="main-portal-bg">
-    <!-- 3-Column Overview Section (Matches bottom of screenshot) -->
+    <!-- 3-Column Overview & Task Command Workspace -->
     <section class="portal-overview-section container" id="overview">
       <div class="overview-grid">
-        <!-- Left Column: Leadership Cards -->
-        <aside class="leadership-column" id="leadership" aria-label="State and National Leadership">
-          <div class="leader-card reveal-on-scroll">
-            <div class="leader-avatar">
-              <svg viewBox="0 0 80 80" width="66" height="66" aria-hidden="true">
-                <circle cx="40" cy="40" r="38" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
-                <circle cx="40" cy="30" r="13" fill="#e2b494"/>
-                <path d="M27 28 Q40 16 53 28" fill="#e2e8f0"/>
-                <path d="M28 38 Q40 48 52 38" fill="#f8fafc"/>
-                <path d="M18 70 C20 50, 60 50, 62 70 Z" fill="#f8fafc" stroke="#cbd5e1"/>
-                <path d="M32 50 L40 66 L48 50" fill="#d97706" opacity="0.85"/>
-              </svg>
+
+        <!-- Left Column: Ridiculous Productivity Counter + Funny Leadership Cards -->
+        <aside class="leadership-column" id="leadership" aria-label="Productivity Counter and Chaos Officials">
+          <!-- E. Productivity Counter (Visually Ridiculous yet 100% Functional) -->
+          <div class="counter-disaster-card reveal-on-scroll" aria-live="polite">
+            <div class="counter-header">
+              <span>📊 PRODUCTIVITY METER™</span>
+              <span class="rotating-star" aria-hidden="true">⭐</span>
             </div>
-            <div class="leader-info">
-              <h3>Shri Narendra Modi</h3>
-              <p>Hon'ble Prime Minister of India</p>
+            <div class="counter-percent-wrap">
+              <span class="counter-percent" id="productivityPercent">0%</span>
+              <span class="counter-rank" id="productivityRank">🤡 Certified Couch Potato</span>
+            </div>
+            <div class="counter-progress-track">
+              <div class="counter-progress-fill" id="productivityFill" style="width: 0%"></div>
+            </div>
+            <div class="stats-grid counter-mini-grid">
+              <div class="stat-box stat-skew-1">
+                <span class="stat-number" id="totalTasksCount">0</span>
+                <span class="stat-label">Victims (Total)</span>
+              </div>
+              <div class="stat-box stat-skew-2">
+                <span class="stat-number" id="pendingTasksCount">0</span>
+                <span class="stat-label">Panicking (Pending)</span>
+              </div>
+              <div class="stat-box stat-skew-3">
+                <span class="stat-number" id="completedTasksCount">0</span>
+                <span class="stat-label">Miracles (Done)</span>
+              </div>
             </div>
           </div>
 
-          <div class="leader-card reveal-on-scroll" style="--delay: 0.1s">
+          <div class="leader-card awkward-card-1 reveal-on-scroll">
             <div class="leader-avatar">
-              <svg viewBox="0 0 80 80" width="66" height="66" aria-hidden="true">
-                <circle cx="40" cy="40" r="38" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-                <circle cx="40" cy="30" r="13" fill="#eab38c"/>
-                <path d="M27 29 Q40 16 53 29" fill="#cbd5e1"/>
-                <path d="M18 70 C20 50, 60 50, 62 70 Z" fill="#ea580c"/>
-                <path d="M26 54 L46 70" stroke="#fed7aa" stroke-width="4"/>
+              <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
+                <circle cx="40" cy="40" r="38" fill="#fef3c7" stroke="#ea580c" stroke-width="3" stroke-dasharray="6 3"/>
+                <text x="40" y="50" text-anchor="middle" font-size="34">🦥</text>
               </svg>
             </div>
             <div class="leader-info">
-              <h3>Smt. Anandiben Patel</h3>
-              <p>Hon'ble Governor of Uttar Pradesh</p>
+              <h3>Lord Procrastinator</h3>
+              <p>Hon'ble Minister of "I'll Do It Tomorrow"</p>
             </div>
           </div>
 
-          <div class="leader-card reveal-on-scroll" style="--delay: 0.2s">
+          <div class="leader-card awkward-card-2 reveal-on-scroll" style="--delay: 0.08s">
             <div class="leader-avatar">
-              <svg viewBox="0 0 80 80" width="66" height="66" aria-hidden="true">
-                <circle cx="40" cy="40" r="38" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-                <circle cx="40" cy="30" r="13" fill="#eab38c"/>
-                <rect x="39" y="21" width="2" height="6" fill="#dc2626"/>
-                <path d="M18 70 C20 50, 60 50, 62 70 Z" fill="#f97316"/>
+              <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
+                <circle cx="40" cy="40" r="38" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+                <text x="40" y="50" text-anchor="middle" font-size="34">🚨</text>
               </svg>
             </div>
             <div class="leader-info">
-              <h3>Shri Yogi Adityanath</h3>
-              <p>Hon'ble Chief Minister of Uttar Pradesh</p>
+              <h3>Captain Deadline</h3>
+              <p>Chief Panic Officer (CPO)</p>
+            </div>
+          </div>
+
+          <div class="leader-card awkward-card-3 reveal-on-scroll" style="--delay: 0.16s">
+            <div class="leader-avatar">
+              <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
+                <circle cx="40" cy="40" r="38" fill="#ffedd5" stroke="#1f6f4a" stroke-width="3"/>
+                <text x="40" y="50" text-anchor="middle" font-size="34">☕</text>
+              </svg>
+            </div>
+            <div class="leader-info">
+              <h3>Cold Coffee #4</h3>
+              <p>Acting Prime Motivation</p>
             </div>
           </div>
         </aside>
 
-        <!-- Center Column: Overview of Uttar Pradesh -->
-        <div class="overview-center reveal-on-scroll">
+        <!-- Center Column: FULL TASK MANAGEMENT SYSTEM -->
+        <div class="overview-center task-command-center" id="task-manager">
           <div class="section-heading-row">
-            <h2 class="section-title" data-i18n="overviewTitle">Overview of Uttar Pradesh</h2>
+            <h2 class="section-title gigantic-heading" data-i18n="overviewTitle">
+              🔥 THE TASK DISASTER ZONE 🔥
+            </h2>
             <span class="title-underline"></span>
+            <p class="chaos-subtitle">Add your responsibilities. Ignore them. Celebrate wildly when you finish one.</p>
           </div>
 
-          <div class="overview-tabs" role="tablist" aria-label="Overview Categories">
-            <button type="button" class="tab-pill active" data-tab="profile">State Profile</button>
-            <button type="button" class="tab-pill" data-tab="heritage">Heritage &amp; Culture</button>
-            <button type="button" class="tab-pill" data-tab="growth">Growth &amp; Infra</button>
+          <!-- Live Funny Reaction Banner -->
+          <div class="reaction-banner" id="reactionBanner" role="status" aria-live="polite">
+            <span class="reaction-emoji" id="reactionEmoji">🫡</span>
+            <span class="reaction-text" id="reactionText">Welcome to UI-Saster! Add a task and pretend you have a plan.</span>
           </div>
 
-          <div class="overview-panel active" id="tab-profile">
-            <p class="overview-lead">
-              Uttar Pradesh, India's most populous state and the cradle of Indian civilization along the sacred Ganga and Yamuna plains, blends timeless heritage with rapid digital and industrial transformation.
-            </p>
-            <div class="stats-grid">
-              <div class="stat-box">
-                <span class="stat-number" data-count="75">0</span>
-                <span class="stat-label">Districts</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-number" data-count="18">0</span>
-                <span class="stat-label">Divisions</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-number" data-count="240928">0</span>
-                <span class="stat-label">Area (Sq. Km)</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-number" data-count="450">0</span>
-                <span class="stat-suffix">+</span>
-                <span class="stat-label">e-Services</span>
-              </div>
+          <!-- Add Task Form -->
+          <form class="task-add-form" id="taskForm">
+            <label for="taskInput" class="sr-only">New task description</label>
+            <input
+              type="text"
+              id="taskInput"
+              class="task-input"
+              placeholder="Enter a doomed task (e.g. 'Drink water', 'Fix life')..."
+              maxlength="140"
+              required
+            />
+            <label for="taskPriority" class="sr-only">Task urgency level</label>
+            <select id="taskPriority" class="task-priority-select" aria-label="Task drama level">
+              <option value="normal">🤷 Casual Panic</option>
+              <option value="urgent">🚨 SEND HELP NOW</option>
+              <option value="later">🦥 Maybe Next Century</option>
+            </select>
+            <button type="submit" class="btn-add-task" id="addTaskBtn">
+              + ADD VICTIM!!
+            </button>
+          </form>
+
+          <!-- Filter Tabs & Clear Completed Controls -->
+          <div class="task-toolbar">
+            <div class="overview-tabs task-filter-tabs" role="tablist" aria-label="Filter tasks">
+              <button type="button" class="tab-pill active" data-task-filter="all">
+                🤡 All (<span id="filterCountAll">0</span>)
+              </button>
+              <button type="button" class="tab-pill" data-task-filter="pending">
+                😰 Pending (<span id="filterCountPending">0</span>)
+              </button>
+              <button type="button" class="tab-pill" data-task-filter="completed">
+                🏆 Completed (<span id="filterCountCompleted">0</span>)
+              </button>
             </div>
+
+            <button type="button" class="btn-clear-completed" id="clearCompletedBtn">
+              🧹 Purge Completed
+            </button>
           </div>
 
-          <div class="overview-panel" id="tab-heritage" hidden>
-            <p class="overview-lead">
-              From Ayodhya, Kashi (Varanasi), Prayagraj, and Mathura-Vrindavan to Agra and Sarnath, Uttar Pradesh preserves millennia of spiritual, architectural, and literary excellence.
-            </p>
-            <div class="highlight-chips">
-              <span>UNESCO Heritage Sites</span>
-              <span>Mahakumbh &amp; Deepotsav</span>
-              <span>Classical Music &amp; Kathak</span>
-              <span>Buddhist Circuit</span>
-            </div>
-          </div>
+          <!-- Dynamic Task List -->
+          <ul class="task-list" id="taskList" aria-label="Your tasks"></ul>
 
-          <div class="overview-panel" id="tab-growth" hidden>
-            <p class="overview-lead">
-              Anchored by the state's Expressway network, Defence Industrial Corridor, Jewar International Airport, and ODOP ecosystem, Uttar Pradesh stands as a premier investment destination.
-            </p>
-            <div class="highlight-chips">
-              <span>Nivesh Mitra Single Window</span>
-              <span>13 Expressways</span>
-              <span>ODOP Global Exports</span>
-              <span>Ease of Doing Business</span>
-            </div>
+          <!-- Empty State -->
+          <div class="task-empty-state" id="taskEmptyState" hidden>
+            <div class="empty-emoji">🦆✨</div>
+            <p id="emptyStateMsg">Zero tasks in this view. Either you're a productivity wizard or in deep denial.</p>
           </div>
         </div>
 
-        <!-- Right Column: Helpline & Quick Action Cards (Matches CM Helpline card on right) -->
+        <!-- Right Column: Funny Action Cards (Motivation, Surprise, Helpline, Purge) -->
         <aside class="quick-actions-column" id="helpline-card">
-          <button type="button" class="action-card action-orange reveal-on-scroll" id="cmHelplineBtn">
-            <span class="action-icon-circle">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </span>
+          <!-- D. Random Motivation Generator -->
+          <button type="button" class="action-card action-orange btn-ridiculous-big reveal-on-scroll" id="motivationBtn">
+            <span class="action-icon-circle">⚡</span>
             <span class="action-text">
-              <strong>CM Helpline</strong>
-              <small>Dial 1076 • 24x7 Citizen Support</small>
+              <strong>GIVE ME MOTIVATION</strong>
+              <small>Warning: Mildly judgmental wisdom</small>
             </span>
             <span class="action-arrow">→</span>
           </button>
 
-          <a href="#services" class="action-card action-green reveal-on-scroll" style="--delay: 0.08s">
-            <span class="action-icon-circle">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="16" y1="13" x2="8" y2="13"/>
-                <line x1="16" y1="17" x2="8" y2="17"/>
-              </svg>
-            </span>
+          <!-- Live Motivation Quote Box -->
+          <div class="motivation-quote-box" id="motivationQuoteBox" aria-live="polite">
+            <span class="quote-tag">🎤 OFFICIAL PEP TALK:</span>
+            <p id="motivationQuoteText">"Click the giant orange button above if you dare."</p>
+          </div>
+
+          <!-- F. Random Fun Element -->
+          <button type="button" class="action-card action-green btn-ridiculous-tilted reveal-on-scroll" id="surpriseBtn" style="--delay: 0.08s">
+            <span class="action-icon-circle">🎁</span>
             <span class="action-text">
-              <strong>Jan Sunwai (IGRS)</strong>
-              <small>Integrated Grievance Redressal</small>
+              <strong>SURPRISE ME</strong>
+              <small>Unleash harmless UI chaos</small>
+            </span>
+            <span class="action-arrow">🎲</span>
+          </button>
+
+          <!-- Panic Helpline (Matches CM Helpline 1076) -->
+          <button type="button" class="action-card action-navy reveal-on-scroll" id="cmHelplineBtn" style="--delay: 0.16s">
+            <span class="action-icon-circle">📞</span>
+            <span class="action-text">
+              <strong>CM Panic Helpline</strong>
+              <small>Dial 1076 • Emotional Task Support</small>
             </span>
             <span class="action-arrow">→</span>
-          </a>
+          </button>
 
-          <a href="#initiatives" class="action-card action-navy reveal-on-scroll" style="--delay: 0.16s">
-            <span class="action-icon-circle">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="7" width="20" height="14" rx="2"/>
-                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
-              </svg>
-            </span>
-            <span class="action-text">
-              <strong>Nivesh Mitra</strong>
-              <small>Single Window Investor Portal</small>
-            </span>
-            <span class="action-arrow">→</span>
-          </a>
-
+          <!-- Quick Jump to Task Presets -->
           <a href="#services" class="action-card action-amber reveal-on-scroll" style="--delay: 0.24s">
-            <span class="action-icon-circle">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
-            </span>
+            <span class="action-icon-circle">📋</span>
             <span class="action-text">
-              <strong>e-District UP</strong>
-              <small>Certificates &amp; Online Verification</small>
+              <strong>Instant Chore Ideas</strong>
+              <small>Steal ready-made tasks below</small>
             </span>
-            <span class="action-arrow">→</span>
+            <span class="action-arrow">↓</span>
           </a>
         </aside>
       </div>
     </section>
 
-    <!-- Citizen Services Grid -->
+    <!-- One-Click Funny Task Templates (Preserving Citizen Services Grid) -->
     <section class="services-section container" id="services">
       <div class="section-header-flex reveal-on-scroll">
         <div>
-          <h2 class="section-title" data-i18n="servicesTitle">Citizen Services</h2>
+          <h2 class="section-title gigantic-sub" data-i18n="servicesTitle">
+            🏛️ Department of Instant Chores (Click to Add!)
+          </h2>
           <span class="title-underline"></span>
-          <p class="section-sub">Fast, transparent digital public services for every citizen of Uttar Pradesh</p>
+          <p class="section-sub">Too tired to type? Click any official bureaucratic service card below to add it straight to your task list.</p>
         </div>
-        <div class="service-filters" role="group" aria-label="Filter services">
+        <div class="service-filters" role="group" aria-label="Filter preset chores">
           <button type="button" class="filter-chip active" data-filter="all">All</button>
-          <button type="button" class="filter-chip" data-filter="certificates">Certificates</button>
-          <button type="button" class="filter-chip" data-filter="welfare">Welfare</button>
-          <button type="button" class="filter-chip" data-filter="revenue">Revenue &amp; Law</button>
+          <button type="button" class="filter-chip" data-filter="certificates">Survival</button>
+          <button type="button" class="filter-chip" data-filter="welfare">Work Chaos</button>
+          <button type="button" class="filter-chip" data-filter="revenue">Life Admin</button>
         </div>
       </div>
 
       <div class="services-grid">
-        <article class="service-card reveal-on-scroll" data-category="certificates">
-          <div class="service-icon saffron">📜</div>
-          <h3>Income, Caste &amp; Domicile</h3>
-          <p>Apply and verify official e-District citizen certificates online with QR authentication.</p>
-          <span class="service-cta">Explore Service →</span>
-        </article>
+        <button type="button" class="service-card preset-task-btn reveal-on-scroll" data-category="certificates" data-preset="Drink 1 glass of water like a responsible adult 💧">
+          <div class="service-icon saffron">💧</div>
+          <h3>Hydration Certificate</h3>
+          <p>Apply for emergency H2O intake because coffee is technically not a food group.</p>
+          <span class="service-cta">+ Add to My Tasks →</span>
+        </button>
 
-        <article class="service-card reveal-on-scroll" data-category="revenue">
-          <div class="service-icon green">🗺️</div>
-          <h3>Bhulekh (Land Records)</h3>
-          <p>View Khatauni copies, khasra maps, and real-time land ownership records by district.</p>
-          <span class="service-cta">View Records →</span>
-        </article>
+        <button type="button" class="service-card preset-task-btn reveal-on-scroll" data-category="welfare" data-preset="Close at least 14 of my 49 open browser tabs 💻">
+          <div class="service-icon green">🌐</div>
+          <h3>Browser Tab Bhulekh</h3>
+          <p>Survey and reclaim RAM territory lost to "I'll read this article later" tabs.</p>
+          <span class="service-cta">+ Add to My Tasks →</span>
+        </button>
 
-        <article class="service-card reveal-on-scroll" data-category="welfare">
-          <div class="service-icon amber">🌾</div>
-          <h3>Food &amp; Ration Card (FCS)</h3>
-          <p>Check NFSA eligibility, ration card status, and fair-price shop distribution updates.</p>
-          <span class="service-cta">Check Status →</span>
-        </article>
+        <button type="button" class="service-card preset-task-btn reveal-on-scroll" data-category="revenue" data-preset="Reply to that message I read 3 days ago 📱">
+          <div class="service-icon amber">📨</div>
+          <h3>Guilt-Free Reply Scheme</h3>
+          <p>Draft a formal apology starting with "Sorry for the late reply, just saw this!"</p>
+          <span class="service-cta">+ Add to My Tasks →</span>
+        </button>
 
-        <article class="service-card reveal-on-scroll" data-category="welfare">
+        <button type="button" class="service-card preset-task-btn reveal-on-scroll" data-category="welfare" data-preset="Actually start the thing I have been dreading 🔥">
           <div class="service-icon blue">🎓</div>
-          <h3>UP Scholarship Portal</h3>
-          <p>Pre-matric and post-matric scholarship registration, renewal, and DBT tracking.</p>
-          <span class="service-cta">Apply Online →</span>
-        </article>
+          <h3>Procrastination Scholarship</h3>
+          <p>Take the first tiny step before panic sets in 10 minutes before the deadline.</p>
+          <span class="service-cta">+ Add to My Tasks →</span>
+        </button>
 
-        <article class="service-card reveal-on-scroll" data-category="revenue" id="kanoon">
+        <button type="button" class="service-card preset-task-btn reveal-on-scroll" data-category="revenue" id="kanoon" data-preset="Clean my desk so I can find my keyboard 🧹">
           <div class="service-icon slate">⚖️</div>
-          <h3>UP Kanoon &amp; e-Gazette</h3>
-          <p>Access State Acts, Rules, Government Notifications, and official Gazette archives.</p>
-          <span class="service-cta">Browse Acts →</span>
-        </article>
+          <h3>Desk Kanoon &amp; Order</h3>
+          <p>Restore constitutional law and order to the pile of mystery papers next to you.</p>
+          <span class="service-cta">+ Add to My Tasks →</span>
+        </button>
 
-        <article class="service-card reveal-on-scroll" data-category="certificates">
-          <div class="service-icon teal">🏥</div>
-          <h3>Birth &amp; Death Registration</h3>
-          <p>Seamless municipal and panchayat registration via the Civil Registration System.</p>
-          <span class="service-cta">Register / Download →</span>
-        </article>
+        <button type="button" class="service-card preset-task-btn reveal-on-scroll" data-category="certificates" data-preset="Take a 5-minute stretch break without doomscrolling 🧘">
+          <div class="service-icon teal">🧘</div>
+          <h3>Spine Survival Registration</h3>
+          <p>Un-shrimp your posture immediately before your back files an official complaint.</p>
+          <span class="service-cta">+ Add to My Tasks →</span>
+        </button>
       </div>
     </section>
 
-    <!-- Key Initiatives & Programs -->
+    <!-- Key State Initiatives / Task Laws -->
     <section class="initiatives-section" id="initiatives">
       <div class="container">
         <div class="section-header-flex reveal-on-scroll">
           <div>
-            <h2 class="section-title" data-i18n="initiativesTitle">Key State Initiatives</h2>
+            <h2 class="section-title" data-i18n="initiativesTitle">📜 Sacred Laws of UI-Saster</h2>
             <span class="title-underline"></span>
           </div>
         </div>
 
         <div class="initiatives-grid">
           <div class="initiative-card reveal-on-scroll">
-            <div class="init-badge">01 • संवाद</div>
-            <h3>Yogi Ki Paati (50+ Weeks)</h3>
-            <p>Weekly heartfelt letters connecting directly with youth, students, farmers, and families across Uttar Pradesh.</p>
-            <button type="button" class="init-link" id="openPaatiFromCard">Read Latest Issue →</button>
+            <div class="init-badge">LAW 01 • संवाद</div>
+            <h3>Comic Sans Supremacy</h3>
+            <p>Mixed with Times New Roman and Arial because uniform typography is for apps that take themselves too seriously.</p>
+            <button type="button" class="init-link" id="openPaatiFromCard">Read Decree →</button>
           </div>
 
           <div class="initiative-card reveal-on-scroll" style="--delay: 0.1s">
-            <div class="init-badge">02 • पर्यावरण</div>
-            <h3>Vriksharopan Maha Abhiyan</h3>
-            <p>Massive state-wide tree plantation campaign uniting schools, gram panchayats, and civic bodies for a greener UP.</p>
+            <div class="init-badge">LAW 02 • कंफ़ेटी</div>
+            <h3>Mandatory Confetti</h3>
+            <p>Even if your only completed task today was "Wake up", you deserve fireworks and unreasonable praise.</p>
             <button type="button" class="init-link" data-goto-slide="1">View Campaign →</button>
           </div>
 
           <div class="initiative-card reveal-on-scroll" style="--delay: 0.2s">
-            <div class="init-badge">03 • उद्योग</div>
-            <h3>One District One Product (ODOP)</h3>
-            <p>Empowering indigenous artisans and MSMEs across all 75 districts with global market access and branding.</p>
+            <div class="init-badge">LAW 03 • स्टोरेज</div>
+            <h3>Eternal localStorage Memory</h3>
+            <p>Refresh the page all you want — your unfinished tasks will still be right here waiting for you.</p>
             <button type="button" class="init-link" data-goto-slide="2">Explore Vision →</button>
           </div>
         </div>
@@ -895,44 +862,45 @@
   <footer class="site-footer" id="footer">
     <div class="container footer-grid">
       <div class="footer-col">
-        <h4>State Portal • Uttar Pradesh</h4>
-        <p>
-          Official digital gateway of the Government of Uttar Pradesh providing unified access to citizen services, departments, notices, and public welfare schemes.
+        <h4>UI-Saster • Task Management Portal</h4>
+        <p class="footer-tagline-highlight">
+          "Bad UI. Good intentions. Questionable productivity."
+        </p>
+        <p style="margin-top:8px">
+          Built with chaotic pride, Comic Sans accents, and 100% real localStorage task persistence.
         </p>
       </div>
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul>
           <li><a href="#top">Home</a></li>
-          <li><a href="#overview">About Uttar Pradesh</a></li>
-          <li><a href="#services">Citizen Services</a></li>
-          <li><a href="#notices-section">E-Sandesh &amp; Notices</a></li>
+          <li><a href="#task-manager">Task Disaster Zone</a></li>
+          <li><a href="#services">Instant Chores</a></li>
+          <li><a href="#notices-section">Chaos Notices</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Policies &amp; Support</h4>
+        <h4>Emergency Support</h4>
         <ul>
-          <li><a href="#top">Accessibility Statement</a></li>
-          <li><a href="#top">Privacy &amp; Copyright Policy</a></li>
-          <li><a href="#helpline-card">CM Helpline 1076</a></li>
-          <li><a href="#kanoon">UP Kanoon</a></li>
+          <li><a href="#helpline-card">Panic Helpline 1076</a></li>
+          <li><a href="#motivationBtn">Give Me Motivation</a></li>
+          <li><a href="#surpriseBtn">Surprise Me</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
-        <span>© Government of Uttar Pradesh • State Portal</span>
-        <span>Last Updated: 02 Dec 2026</span>
+        <span>© UI-Saster State Portal • Making productivity unnecessarily complicated since today.</span>
+        <span>Bad UI. Good intentions. Questionable productivity.</span>
       </div>
     </div>
   </footer>
 
-  <!-- Scroll to Top Floating Button -->
   <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top" hidden>
     ↑
   </button>
 
-  <!-- Reusable Interactive Modal (Yogi Ki Paati / Notices / Helpline) -->
+  <!-- Reusable Modal -->
   <div class="portal-modal" id="portalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-backdrop" id="modalBackdrop"></div>
     <div class="modal-dialog">

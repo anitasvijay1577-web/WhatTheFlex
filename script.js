@@ -183,41 +183,39 @@ document.addEventListener("DOMContentLoaded", () => {
   // ------------------------------------------------------------------------
   const translations = {
     en: {
-      govTag: "Official State Portal • Uttar Pradesh",
-      portalTitle: "STATE PORTAL",
-      portalSub: "GOVERNMENT OF UTTAR PRADESH",
+      govTag: "Official Dept. of Questionable Productivity • UI-Saster",
+      portalTitle: "UI-Saster 🤡",
+      portalSub: "Making productivity unnecessarily complicated since today.",
       navHome: "HOME",
-      navAbout: "ABOUT US",
-      navGov: "GOVERNMENT",
-      navServices: "CITIZEN SERVICES",
-      navInvest: "INVEST",
+      navAbout: "TASK VAULT",
+      navGov: "PANIC DEPT",
+      navServices: "QUICK EXCUSES",
       navNotice: "NOTICE BOARD",
-      navKanoon: "UP KANOON",
-      navContact: "CONTACT US",
-      janMan: "जन-मन का संदेश",
+      navKanoon: "TASK LAWS",
+      navContact: "HELP!!",
+      janMan: "जन-मन का टास्क संदेश",
       noticesLabel: "Notices",
-      overviewTitle: "Overview of Uttar Pradesh",
-      servicesTitle: "Citizen Services",
-      initiativesTitle: "Key State Initiatives",
+      overviewTitle: "🔥 THE TASK DISASTER ZONE 🔥",
+      servicesTitle: "🏛️ Department of Instant Chores (Click to Add!)",
+      initiativesTitle: "📜 Sacred Laws of UI-Saster",
       langBtn: "हिन्दी संस्करण",
     },
     hi: {
-      govTag: "आधिकारिक राज्य पोर्टल • उत्तर प्रदेश",
-      portalTitle: "राज्य पोर्टल",
-      portalSub: "उत्तर प्रदेश सरकार",
+      govTag: "संदिग्ध उत्पादकता विभाग • UI-Saster",
+      portalTitle: "UI-Saster 🤡",
+      portalSub: "आज से उत्पादकता को अनावश्यक रूप से जटिल बनाते हुए।",
       navHome: "मुख्य पृष्ठ",
-      navAbout: "हमारे बारे में",
-      navGov: "शासन",
-      navServices: "नागरिक सेवाएं",
-      navInvest: "निवेश",
+      navAbout: "टास्क तिजोरी",
+      navGov: "हड़कंप विभाग",
+      navServices: "तुरंत बहाने",
       navNotice: "सूचना पट्ट",
-      navKanoon: "यूपी कानून",
-      navContact: "संपर्क करें",
-      janMan: "जन-मन का संदेश",
+      navKanoon: "टास्क कानून",
+      navContact: "बचाओ!!",
+      janMan: "जन-मन का टास्क संदेश",
       noticesLabel: "सूचनाएं",
-      overviewTitle: "उत्तर प्रदेश का परिचय",
-      servicesTitle: "नागरिक सेवाएं",
-      initiativesTitle: "प्रमुख राज्य पहल",
+      overviewTitle: "🔥 कार्य आपदा क्षेत्र 🔥",
+      servicesTitle: "🏛️ तुरंत काम विभाग (जोड़ने के लिए क्लिक करें!)",
+      initiativesTitle: "📜 UI-Saster के पवित्र नियम",
       langBtn: "English Version",
     },
   };
@@ -311,15 +309,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchDropdown = document.getElementById("searchDropdown");
 
   const searchableItems = [
-    { title: "Yogi Ki Paati (50+ Weeks)", desc: "Message to students & citizens", target: "#top" },
-    { title: "CM Helpline 1076", desc: "24x7 grievance & citizen support", target: "#helpline-card" },
-    { title: "Income, Caste & Domicile", desc: "e-District citizen certificates", target: "#services" },
-    { title: "Bhulekh Land Records", desc: "Khatauni & Khasra verification", target: "#services" },
-    { title: "Food & Ration Card (FCS)", desc: "NFSA & Ration Card status", target: "#services" },
-    { title: "UP Scholarship Portal", desc: "Student scholarship registration", target: "#services" },
-    { title: "UP Kanoon & e-Gazette", desc: "State Acts & notifications", target: "#kanoon" },
-    { title: "Vriksharopan Maha Abhiyan 2025", desc: "35+ Crore plantation drive", target: "#initiatives" },
-    { title: "E-Sandesh Notices", desc: "Latest weekly official newsletters", target: "#notices-section" },
+    { title: "Task Disaster Zone (Add / Filter Tasks)", desc: "Manage your doomed tasks", target: "#task-manager" },
+    { title: "Productivity Meter™", desc: "Check how much you're avoiding work", target: "#leadership" },
+    { title: "GIVE ME MOTIVATION", desc: "Questionable pep talks on demand", target: "#motivationBtn" },
+    { title: "SURPRISE ME", desc: "Harmless UI chaos button", target: "#surpriseBtn" },
+    { title: "CM Panic Helpline 1076", desc: "24x7 emotional task support", target: "#helpline-card" },
+    { title: "Department of Instant Chores", desc: "One-click funny preset tasks", target: "#services" },
+    { title: "Sacred Laws of UI-Saster", desc: "Comic Sans & localStorage decrees", target: "#initiatives" },
+    { title: "Chaos Notices Ticker", desc: "Official procrastination bulletins", target: "#notices-section" },
   ];
 
   function renderSearch(query) {
@@ -329,17 +326,24 @@ document.addEventListener("DOMContentLoaded", () => {
       searchDropdown.hidden = true;
       return;
     }
-    const matches = searchableItems.filter(
+    const taskMatches = (typeof tasks !== "undefined" ? tasks : [])
+      .filter((t) => t.text.toLowerCase().includes(q))
+      .map((t) => ({
+        title: `Task: ${t.text}`,
+        desc: t.completed ? "Completed miracle" : "Still panicking (Pending)",
+        target: "#task-manager",
+      }));
+    const matches = [...taskMatches, ...searchableItems].filter(
       (item) => item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
     );
     if (!matches.length) {
-      searchDropdown.innerHTML = `<div class="search-result-item"><strong>No matching services</strong><span>Try "Bhulekh", "1076", or "Paati"</span></div>`;
+      searchDropdown.innerHTML = `<div class="search-result-item"><strong>Nothing found (just like your motivation)</strong><span>Try "task", "motivation", or "1076"</span></div>`;
     } else {
       searchDropdown.innerHTML = matches
-        .slice(0, 5)
+        .slice(0, 6)
         .map(
           (m) =>
-            `<button type="button" class="search-result-item" data-target="${m.target}"><strong>${m.title}</strong><span>${m.desc}</span></button>`
+            `<button type="button" class="search-result-item" data-target="${m.target}"><strong>${escapeHtml(m.title)}</strong><span>${escapeHtml(m.desc)}</span></button>`
         )
         .join("");
     }
@@ -417,34 +421,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const paatiLetterHTML = `
     <p style="font-family:var(--font-hi);font-weight:700;color:#c2410c;margin-top:0">
-      संकल्प • संवाद • संवेदना (50+ सप्ताह विशेष)
+      संकल्प • टालमटोल • संवेदना (UI-Saster Official Decree)
     </p>
     <p style="font-family:var(--font-hi);font-size:1.04rem;line-height:1.75;background:#fff7ed;padding:14px 16px;border-left:4px solid #ea580c;border-radius:8px;">
-      “बच्चों, मोबाइल आपका मूल्यवान समय चुरा लेता है और आपको पता ही नहीं चलता। इसके स्थान पर कोई रुचि विकसित करें। पुस्तकों से मित्रता करें।”
+      “बच्चों, टालमटोल आपका मूल्यवान समय चुरा लेता है... पर ठीक है, कम से कम यहाँ एक टास्क तो लिख ही दो।”
     </p>
     <p style="color:#475569;font-size:0.92rem;line-height:1.65;">
-      In this 50+ week edition of <strong>Yogi Ki Paati</strong>, Hon'ble Chief Minister Shri Yogi Adityanath encourages students and young citizens across Uttar Pradesh to reduce excessive screen time, cultivate creative hobbies, and build lifelong friendships with books.
+      <strong>Official Order #420-UI:</strong> Every citizen visiting <strong>UI-Saster</strong> must add at least one task, celebrate excessively with confetti upon completion, and accept that Comic Sans is legally binding here.
     </p>
-    <p style="font-family:var(--font-hi);font-weight:800;text-align:right;margin-bottom:0">— योगी आदित्यनाथ</p>
+    <p style="font-family:var(--font-hi);font-weight:800;text-align:right;margin-bottom:0">— श्री टास्क अधिकारी (UI-Saster)</p>
   `;
 
   document.getElementById("openPaatiModal")?.addEventListener("click", () => {
-    openModal("योगी की पाती • जन-मन का संदेश", paatiLetterHTML);
+    openModal("UI-Saster की पाती • Official Chaos Decree", paatiLetterHTML);
   });
   document.getElementById("openPaatiFromCard")?.addEventListener("click", () => {
-    openModal("योगी की पाती • जन-मन का संदेश", paatiLetterHTML);
+    openModal("UI-Saster की पाती • Official Chaos Decree", paatiLetterHTML);
   });
 
   document.querySelectorAll(".ticker-item").forEach((item) => {
     item.addEventListener("click", () => {
       const noticeName = item.dataset.notice || item.textContent;
       openModal(
-        noticeName,
-        `<p style="color:#334155;line-height:1.7">
-          Official weekly bulletin published by the <strong>Department of Information &amp; Public Relations (DIPR), Government of Uttar Pradesh</strong>.
+        "🚨 Official Chaos Bulletin",
+        `<p style="color:#334155;line-height:1.7;font-family:'Comic Sans MS',cursive">
+          <strong>${escapeHtml(noticeName)}</strong>
         </p>
         <p style="color:#475569;font-size:0.9rem">
-          Highlights include state cabinet decisions, citizen welfare updates, district development milestones, and public notices for <strong>${noticeName}</strong>.
+          Issued by the <strong>Department of Questionable Productivity (UI-Saster)</strong>. Please return to your task list immediately or press "GIVE ME MOTIVATION" for unsolicited advice.
         </p>`
       );
     });
@@ -452,14 +456,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("cmHelplineBtn")?.addEventListener("click", () => {
     openModal(
-      "CM Helpline — 1076",
-      `<p style="font-size:1rem;font-weight:700;color:#ea580c;margin-top:0">Toll-Free 24×7 Citizen Grievance Support</p>
+      "📞 CM Panic Helpline — 1076",
+      `<p style="font-size:1rem;font-weight:700;color:#ea580c;margin-top:0;font-family:'Comic Sans MS',cursive">Toll-Free 24×7 Deadline Emotional Support</p>
        <p style="color:#334155;line-height:1.65">
-         Citizens of Uttar Pradesh can register complaints, track grievance resolution status, and receive direct departmental follow-up by dialing <strong>1076</strong> from any mobile or landline.
+         Staring at 19 overdue tasks? Our trained procrastination officers advise:
        </p>
-       <div style="background:#fff7ed;border:1px solid #fed7aa;padding:12px 14px;border-radius:10px;font-size:0.88rem">
-         <strong>Helpline Number:</strong> 1076 (Toll Free)<br/>
-         <strong>Portal Integration:</strong> Jan Sunwai (IGRS) • Real-Time SMS Alerts
+       <div style="background:#fff7ed;border:2px dashed #ea580c;padding:12px 14px;border-radius:10px;font-size:0.9rem">
+         1. Pick the easiest task.<br/>
+         2. Finish it.<br/>
+         3. Watch the confetti and pretend you're productive!
        </div>`
     );
   });
@@ -475,4 +480,462 @@ document.addEventListener("DOMContentLoaded", () => {
   scrollTopBtn?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+
+  // ------------------------------------------------------------------------
+  // 11. UI-Saster Task Management System (localStorage + Funny Interactions)
+  // ------------------------------------------------------------------------
+  const STORAGE_KEY = "ui_saster_tasks_v1";
+
+  const addMessages = [
+    "Another victim has entered the list!",
+    "Your productivity era begins... maybe.",
+    "Task successfully added. Your problems remain.",
+    "Bold of you to assume you'll do this today.",
+    "Added! Future-you is already sighing.",
+  ];
+
+  const completeMessages = [
+    "WOW! YOU ACTUALLY DID IT!",
+    "PRODUCTIVITY DETECTED!",
+    "ONE LESS REASON TO PANIC!",
+    "LEGENDARY BEHAVIOUR!",
+    "SOMEONE CALL THE PRESS! A TASK WAS COMPLETED!",
+  ];
+
+  const undoMessages = [
+    "Wait, you didn't actually finish it? Un-completed!",
+    "Plot twist: the task has returned from the dead.",
+    "Sneaky undo detected. Back to the panic pile!",
+  ];
+
+  const deleteMessages = [
+    "Task eliminated.",
+    "Gone. Just like your motivation.",
+    "We don't ask questions here.",
+    "Deleted! If you can't see it, it doesn't exist.",
+  ];
+
+  const motivationQuotes = [
+    "You can do it. Probably.",
+    "Dream big. Start tomorrow.",
+    "Your future self is judging you.",
+    "Stop scrolling. Oh wait, you're using this app.",
+    "Due tomorrow? Sounds like a problem for tomorrow-you.",
+    "Even a broken clock finishes two things a day.",
+    "Do one tiny task and then reward yourself with 4 hours of rest.",
+  ];
+
+  function escapeHtml(str) {
+    return String(str)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+  }
+
+  function pickRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function loadTasks() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw === null) {
+        const starter = [
+          {
+            id: "seed-1",
+            text: "Add my first real task (and feel proud)",
+            priority: "normal",
+            completed: false,
+            createdAt: "Today",
+          },
+          {
+            id: "seed-2",
+            text: "Stare at this terribly awesome UI",
+            priority: "later",
+            completed: true,
+            createdAt: "Today",
+          },
+        ];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(starter));
+        return starter;
+      }
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveTasks() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    } catch {
+      showToast("Could not save to localStorage (storage full or disabled)");
+    }
+  }
+
+  let tasks = loadTasks();
+  let currentFilter = "all";
+  let lastCelebratedId = null;
+
+  const taskForm = document.getElementById("taskForm");
+  const taskInput = document.getElementById("taskInput");
+  const taskPriority = document.getElementById("taskPriority");
+  const taskListEl = document.getElementById("taskList");
+  const emptyStateEl = document.getElementById("taskEmptyState");
+  const emptyStateMsg = document.getElementById("emptyStateMsg");
+  const clearCompletedBtn = document.getElementById("clearCompletedBtn");
+  const filterTabBtns = document.querySelectorAll("[data-task-filter]");
+
+  const reactionBanner = document.getElementById("reactionBanner");
+  const reactionEmoji = document.getElementById("reactionEmoji");
+  const reactionText = document.getElementById("reactionText");
+
+  const totalEl = document.getElementById("totalTasksCount");
+  const pendingEl = document.getElementById("pendingTasksCount");
+  const completedEl = document.getElementById("completedTasksCount");
+  const percentEl = document.getElementById("productivityPercent");
+  const rankEl = document.getElementById("productivityRank");
+  const fillEl = document.getElementById("productivityFill");
+  const filterAllEl = document.getElementById("filterCountAll");
+  const filterPendingEl = document.getElementById("filterCountPending");
+  const filterCompletedEl = document.getElementById("filterCountCompleted");
+
+  function setReaction(emoji, message) {
+    if (reactionEmoji) reactionEmoji.textContent = emoji;
+    if (reactionText) reactionText.textContent = message;
+    if (reactionBanner) {
+      reactionBanner.classList.remove("pop");
+      void reactionBanner.offsetWidth;
+      reactionBanner.classList.add("pop");
+    }
+    showToast(`${emoji} ${message}`);
+  }
+
+  // Confetti Animation (Canvas-based, non-blocking)
+  const confettiCanvas = document.getElementById("confettiCanvas");
+  const confettiCtx = confettiCanvas ? confettiCanvas.getContext("2d") : null;
+  let confettiParticles = [];
+  let confettiAnimId = null;
+
+  function resizeConfettiCanvas() {
+    if (!confettiCanvas) return;
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  }
+  resizeConfettiCanvas();
+  window.addEventListener("resize", resizeConfettiCanvas);
+
+  function launchConfetti(count = 75) {
+    if (!confettiCtx || !confettiCanvas) return;
+    const colors = ["#ea580c", "#facc15", "#22c55e", "#ec4899", "#3b82f6", "#ffffff"];
+    for (let i = 0; i < count; i++) {
+      confettiParticles.push({
+        x: Math.random() * confettiCanvas.width,
+        y: -10 - Math.random() * 80,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 6,
+        vy: 3 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.2,
+        color: colors[i % colors.length],
+        life: 110 + Math.random() * 40,
+      });
+    }
+    if (!confettiAnimId) {
+      confettiAnimId = requestAnimationFrame(stepConfetti);
+    }
+  }
+
+  function stepConfetti() {
+    if (!confettiCtx || !confettiCanvas) return;
+    confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    confettiParticles = confettiParticles.filter((p) => p.life > 0 && p.y < confettiCanvas.height + 20);
+    confettiParticles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vRot;
+      p.life -= 1;
+      confettiCtx.save();
+      confettiCtx.translate(p.x, p.y);
+      confettiCtx.rotate(p.rot);
+      confettiCtx.fillStyle = p.color;
+      confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      confettiCtx.restore();
+    });
+    if (confettiParticles.length > 0) {
+      confettiAnimId = requestAnimationFrame(stepConfetti);
+    } else {
+      confettiAnimId = null;
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+  }
+
+  function updateProductivityCounter() {
+    const total = tasks.length;
+    const completed = tasks.filter((t) => t.completed).length;
+    const pending = total - completed;
+    const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+    if (totalEl) totalEl.textContent = String(total);
+    if (pendingEl) pendingEl.textContent = String(pending);
+    if (completedEl) completedEl.textContent = String(completed);
+    if (percentEl) percentEl.textContent = `${pct}%`;
+    if (fillEl) fillEl.style.width = `${pct}%`;
+
+    if (filterAllEl) filterAllEl.textContent = String(total);
+    if (filterPendingEl) filterPendingEl.textContent = String(pending);
+    if (filterCompletedEl) filterCompletedEl.textContent = String(completed);
+
+    let rank = "🤡 Certified Couch Potato";
+    if (total === 0) rank = "🦥 Suspiciously Empty List";
+    else if (pct === 100) rank = "🧙‍♂️ Supreme Task Wizard!";
+    else if (pct >= 70) rank = "🔥 Dangerous Levels of Focus";
+    else if (pct >= 40) rank = "⚡ Trying Their Best™";
+    else if (pct > 0) rank = "🐢 Moving at Glacial Speed";
+
+    if (rankEl) rankEl.textContent = rank;
+  }
+
+  function getPriorityLabel(priority) {
+    if (priority === "urgent") return `<span class="priority-pill priority-urgent">🚨 SEND HELP</span>`;
+    if (priority === "later") return `<span class="priority-pill priority-later">🦥 Someday</span>`;
+    return `<span class="priority-pill priority-normal">🤷 Casual Panic</span>`;
+  }
+
+  function renderTasks() {
+    if (!taskListEl) return;
+    updateProductivityCounter();
+
+    const filtered = tasks.filter((task) => {
+      if (currentFilter === "pending") return !task.completed;
+      if (currentFilter === "completed") return task.completed;
+      return true;
+    });
+
+    if (!filtered.length) {
+      taskListEl.innerHTML = "";
+      if (emptyStateEl) {
+        emptyStateEl.hidden = false;
+        if (emptyStateMsg) {
+          emptyStateMsg.textContent =
+            currentFilter === "completed"
+              ? "Zero completed tasks. Not even one? Click a circle above when you finish something!"
+              : currentFilter === "pending"
+              ? "Zero pending tasks! Either you are a superhero or you deleted everything."
+              : "No tasks yet! Add a doomed responsibility above.";
+        }
+      }
+      return;
+    }
+
+    if (emptyStateEl) emptyStateEl.hidden = true;
+
+    taskListEl.innerHTML = filtered
+      .map((task) => {
+        const celebrated = task.id === lastCelebratedId ? "just-celebrated" : "";
+        return `
+          <li class="task-card ${task.completed ? "is-completed" : ""} ${celebrated}" data-id="${escapeHtml(task.id)}">
+            <div class="task-left">
+              <button
+                type="button"
+                class="task-toggle-btn"
+                data-action="toggle"
+                aria-label="${task.completed ? "Undo completion for" : "Mark completed"} ${escapeHtml(task.text)}"
+                title="${task.completed ? "Undo completion" : "Mark completed"}"
+              >
+                ${task.completed ? "✓" : ""}
+              </button>
+              <div class="task-meta-wrap">
+                <span class="task-title">${escapeHtml(task.text)}</span>
+                <div class="task-badges">
+                  ${getPriorityLabel(task.priority)}
+                  <span class="task-time">Added: ${escapeHtml(task.createdAt || "Today")}</span>
+                </div>
+              </div>
+            </div>
+            <div class="task-actions">
+              ${
+                task.completed
+                  ? `<button type="button" class="task-undo-label" data-action="toggle" aria-label="Undo ${escapeHtml(task.text)}">↩ Undo</button>`
+                  : ""
+              }
+              <button type="button" class="task-delete-btn" data-action="delete" aria-label="Delete ${escapeHtml(task.text)}">
+                🗑️ Eliminate
+              </button>
+            </div>
+          </li>
+        `;
+      })
+      .join("");
+
+    lastCelebratedId = null;
+  }
+
+  function addTask(text, priority = "normal") {
+    const cleaned = text.trim();
+    if (!cleaned) return;
+    const newTask = {
+      id: `task-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      text: cleaned,
+      priority,
+      completed: false,
+      createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    };
+    tasks.unshift(newTask);
+    saveTasks();
+    renderTasks();
+    setReaction("🤡", pickRandom(addMessages));
+  }
+
+  function toggleTask(id) {
+    const target = tasks.find((t) => t.id === id);
+    if (!target) return;
+    target.completed = !target.completed;
+    saveTasks();
+    if (target.completed) {
+      lastCelebratedId = target.id;
+      launchConfetti(80);
+      setReaction("🎉", pickRandom(completeMessages));
+    } else {
+      setReaction("↩️", pickRandom(undoMessages));
+    }
+    renderTasks();
+  }
+
+  function deleteTask(id) {
+    const idx = tasks.findIndex((t) => t.id === id);
+    if (idx === -1) return;
+    tasks.splice(idx, 1);
+    saveTasks();
+    renderTasks();
+    setReaction("💀", pickRandom(deleteMessages));
+  }
+
+  function clearCompletedTasks() {
+    const completedCount = tasks.filter((t) => t.completed).length;
+    if (!completedCount) {
+      setReaction("🧐", "Nothing completed to purge! Finish a task first.");
+      return;
+    }
+    tasks = tasks.filter((t) => !t.completed);
+    saveTasks();
+    renderTasks();
+    setReaction("🧹", `Purged ${completedCount} completed miracle(s)! Evidence destroyed.`);
+  }
+
+  taskForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!taskInput) return;
+    addTask(taskInput.value, taskPriority?.value || "normal");
+    taskInput.value = "";
+    taskInput.focus();
+  });
+
+  taskListEl?.addEventListener("click", (e) => {
+    const actionBtn = e.target.closest("[data-action]");
+    if (!actionBtn) return;
+    const card = actionBtn.closest(".task-card");
+    const id = card?.dataset.id;
+    if (!id) return;
+
+    if (actionBtn.dataset.action === "toggle") {
+      toggleTask(id);
+    } else if (actionBtn.dataset.action === "delete") {
+      deleteTask(id);
+    }
+  });
+
+  filterTabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentFilter = btn.dataset.taskFilter || "all";
+      filterTabBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (taskListEl) {
+        taskListEl.classList.add("is-switching");
+        setTimeout(() => {
+          renderTasks();
+          taskListEl.classList.remove("is-switching");
+        }, 120);
+      } else {
+        renderTasks();
+      }
+    });
+  });
+
+  clearCompletedBtn?.addEventListener("click", clearCompletedTasks);
+
+  // Preset Chore Buttons (Instant Task Templates)
+  document.querySelectorAll(".preset-task-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = btn.dataset.preset;
+      if (preset) {
+        addTask(preset, "normal");
+        document.getElementById("task-manager")?.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+
+  // D. Random Motivation Generator ("GIVE ME MOTIVATION")
+  const motivationBtn = document.getElementById("motivationBtn");
+  const motivationQuoteText = document.getElementById("motivationQuoteText");
+
+  motivationBtn?.addEventListener("click", () => {
+    const quote = pickRandom(motivationQuotes);
+    if (motivationQuoteText) {
+      motivationQuoteText.textContent = `"${quote}"`;
+    }
+    setReaction("🎤", quote);
+  });
+
+  // F. Random Fun Element ("SURPRISE ME")
+  const surpriseBtn = document.getElementById("surpriseBtn");
+  const brandEmblem = document.getElementById("brandEmblem");
+
+  surpriseBtn?.addEventListener("click", () => {
+    const effects = [
+      () => {
+        launchConfetti(110);
+        setReaction("🎊", "SURPRISE! Free confetti even though you didn't finish anything!");
+      },
+      () => {
+        document.body.classList.add("chaos-disco");
+        setTimeout(() => document.body.classList.remove("chaos-disco"), 1450);
+        setReaction("🕺", "SURPRISE! Brief disco hue party activated!");
+      },
+      () => {
+        if (brandEmblem) {
+          brandEmblem.classList.remove("barrel-roll");
+          void brandEmblem.offsetWidth;
+          brandEmblem.classList.add("barrel-roll");
+        }
+        setReaction("🌀", "SURPRISE! The official UI-Saster seal did a barrel roll!");
+      },
+      () => {
+        const active = document.body.classList.toggle("chaos-comic");
+        setReaction(
+          "🤡",
+          active
+            ? "SURPRISE! MAXIMUM COMIC SANS OVERDRIVE ENABLED!"
+            : "SURPRISE! Returned to mildly less chaotic fonts!"
+        );
+      },
+      () => {
+        openModal(
+          "🚨 BREAKING PRODUCTIVITY ALERT",
+          `<p style="font-family:'Comic Sans MS',cursive;font-size:1.05rem;color:#c2410c">
+            Scientists just confirmed that staring at your to-do list does NOT count as completing it.
+          </p>
+          <p style="color:#334155">Go check off one tiny task to earn some real confetti!</p>`
+        );
+      },
+    ];
+    pickRandom(effects)();
+  });
+
+  // Initial task render
+  renderTasks();
 });
