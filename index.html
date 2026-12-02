@@ -12,6 +12,10 @@
   />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="registration.css" />
+  <link rel="stylesheet" href="completion-approval.css" />
+  <link rel="stylesheet" href="funeral.css" />
+  <link rel="stylesheet" href="graveyard.css" />
+  <link rel="stylesheet" href="deletion-tribunal.css" />
 </head>
 <body>
   <!-- Skip link for accessibility -->
@@ -183,6 +187,9 @@
           </li>
           <li class="nav-item">
             <a href="#notices-section" class="nav-link" data-i18n="navNotice">NOTICE BOARD</a>
+          </li>
+          <li class="nav-item">
+            <a href="#motivation-graveyard" class="nav-link" data-i18n="navGraveyard">⚰️ GRAVEYARD</a>
           </li>
           <li class="nav-item">
             <a href="#initiatives" class="nav-link" data-i18n="navKanoon">TASK LAWS</a>
@@ -834,6 +841,84 @@
       </div>
     </section>
 
+    <!-- C. THE MOTIVATION GRAVEYARD -->
+    <section class="graveyard-section" id="motivation-graveyard" aria-label="The Motivation Graveyard">
+      <div class="graveyard-mist" aria-hidden="true"></div>
+      <div class="container graveyard-inner">
+        <div class="graveyard-header">
+          <div>
+            <h2 class="graveyard-title">⚰️ THE MOTIVATION GRAVEYARD</h2>
+            <p class="graveyard-subtitle">“They came. They procrastinated. They were completed.”</p>
+          </div>
+          <div class="undertaker-widget" id="undertakerWidget" aria-live="polite">
+            <div class="undertaker-avatar" aria-hidden="true">🎩</div>
+            <div class="undertaker-speech">
+              <strong>Mr. Undertaker — CEO, Department of Task Demise</strong>
+              <p id="undertakerDialogue">“It has been quiet here. Suspiciously quiet.”</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graveyard Stats -->
+        <div class="graveyard-stats-grid" id="graveyardStatsGrid">
+          <div class="grave-stat-card">
+            <span class="grave-stat-num" id="graveTotalCount">0</span>
+            <span class="grave-stat-label">Tasks Laid to Rest</span>
+          </div>
+          <div class="grave-stat-card">
+            <span class="grave-stat-num" id="graveOldestVal">—</span>
+            <span class="grave-stat-label">Oldest Task Completed</span>
+          </div>
+          <div class="grave-stat-card">
+            <span class="grave-stat-num" id="graveFastestVal">—</span>
+            <span class="grave-stat-label">Fastest Task Completed</span>
+          </div>
+          <div class="grave-stat-card">
+            <span class="grave-stat-num" id="graveAvgVal">—</span>
+            <span class="grave-stat-label">Avg. Completion Time</span>
+          </div>
+        </div>
+
+        <!-- Graveyard Search & Sort -->
+        <div class="graveyard-controls">
+          <div class="grave-search-wrap">
+            <label for="graveSearchInput" class="sr-only">Search deceased tasks</label>
+            <input
+              type="search"
+              id="graveSearchInput"
+              class="grave-search-input"
+              placeholder="🔍 Search tombstones by task title..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="grave-sort-wrap">
+            <label for="graveSortSelect" class="grave-sort-label">Sort burials:</label>
+            <select id="graveSortSelect" class="grave-sort-select">
+              <option value="newest">Newest Burial</option>
+              <option value="oldest">Oldest Burial</option>
+              <option value="longest">Longest Task Lifetime</option>
+              <option value="shortest">Shortest Task Lifetime</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tombstones Grid -->
+        <div class="tombstones-grid" id="tombstonesGrid" aria-live="polite"></div>
+
+        <!-- Empty Graveyard State -->
+        <div class="graveyard-empty" id="graveyardEmpty" hidden>
+          <div class="empty-grave-art" aria-hidden="true">🕯️ 🪦 🥀</div>
+          <blockquote class="empty-grave-quote">
+            “This graveyard is empty. Not because you are productive. Because nothing has been finished.”
+          </blockquote>
+          <div class="lonely-undertaker-sign">
+            <span>🎩📋 Mr. Undertaker's Sign:</span>
+            <strong>“Business has been slow. Please complete something.”</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Key State Initiatives / Task Laws -->
     <section class="initiatives-section" id="initiatives">
       <div class="container">
@@ -874,12 +959,12 @@
   <footer class="site-footer" id="footer">
     <div class="container footer-grid">
       <div class="footer-col">
-        <h4>UI-Saster • Task Management Portal</h4>
+        <h4>UI-Saster • Department of Task Demise</h4>
         <p class="footer-tagline-highlight">
-          "Bad UI. Good intentions. Questionable productivity."
+          "WE DON'T DELETE TASKS. WE HOLD HEARINGS, CONDUCT FUNERALS, AND PRESERVE THE EVIDENCE."
         </p>
         <p style="margin-top:8px">
-          Built with chaotic pride, Comic Sans accents, and 100% real localStorage task persistence.
+          Bad UI. Good intentions. Questionable productivity. 100% real localStorage persistence.
         </p>
       </div>
       <div class="footer-col">
@@ -977,10 +1062,106 @@
     </div>
   </div>
 
+  <!-- Department of Completion Approval Modal ("THE SUPREME COURT OF COMPLETION") -->
+  <div class="court-modal" id="completionModal" role="dialog" aria-modal="true" aria-labelledby="completionModalTitle" hidden>
+    <div class="court-backdrop" id="completionBackdrop"></div>
+    <div class="court-dialog" tabindex="-1">
+      <div class="court-top-bar">
+        <div class="court-title-wrap">
+          <span class="court-gavel" aria-hidden="true">⚖️</span>
+          <div>
+            <h2 id="completionModalTitle" class="court-heading">THE SUPREME COURT OF COMPLETION</h2>
+            <p class="court-sub">Department of Completion Approval • Form C-404 Tribunal</p>
+          </div>
+        </div>
+        <div class="court-top-actions">
+          <span class="court-case-no" id="completionCaseNo">CASE-C404</span>
+          <button type="button" class="court-close-btn" id="completionCloseBtn" aria-label="Cancel completion application">✕</button>
+        </div>
+      </div>
+
+      <div class="court-progress-wrap">
+        <div class="court-progress-meta">
+          <span id="completionStageLabel">Stage 1 of 7: Form C-404 Identity Verification</span>
+          <span class="court-stamp-badge" id="completionStampBadge">CLAIM UNVERIFIED</span>
+        </div>
+        <div class="court-progress-track" aria-hidden="true">
+          <div class="court-progress-fill" id="completionProgressFill" style="width: 14%"></div>
+        </div>
+      </div>
+
+      <div class="court-stage-body" id="completionStageContainer"></div>
+    </div>
+  </div>
+
+  <!-- Department of Task Termination Modal -->
+  <div class="tribunal-modal" id="deletionModal" role="dialog" aria-modal="true" aria-labelledby="deletionModalTitle" hidden>
+    <div class="tribunal-backdrop" id="deletionBackdrop"></div>
+    <div class="tribunal-dialog" tabindex="-1">
+      <div class="tribunal-top-bar">
+        <div class="tribunal-title-wrap">
+          <span class="tribunal-icon" aria-hidden="true">🚨</span>
+          <div>
+            <h2 id="deletionModalTitle" class="tribunal-heading">DEPARTMENT OF TASK TERMINATION</h2>
+            <p class="tribunal-sub">Abandonment Hearing • Does NOT grant completion or graveyard burial</p>
+          </div>
+        </div>
+        <button type="button" class="tribunal-close-btn" id="deletionCloseBtn" aria-label="Cancel task termination">✕</button>
+      </div>
+
+      <div class="tribunal-warning-strip" id="deletionWarningBanner">
+        ⚠️ You are requesting the termination of a responsibility without proving that the work was completed. This is a serious administrative matter.
+      </div>
+
+      <div class="tribunal-target-pill">
+        <strong>Task on Trial:</strong> <span id="deletionTaskTitle">—</span>
+      </div>
+
+      <div class="tribunal-progress-wrap">
+        <span id="deletionStageLabel">Deletion Stage 1 of 5: Reason for Termination</span>
+        <div class="tribunal-progress-track" aria-hidden="true">
+          <div class="tribunal-progress-fill" id="deletionProgressFill" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <div class="tribunal-stage-body" id="deletionStageContainer"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Grand Funeral Ceremony Overlay -->
+  <div class="funeral-overlay" id="funeralOverlay" role="dialog" aria-modal="true" aria-labelledby="funeralHeadline" hidden>
+    <div class="funeral-fog" aria-hidden="true"></div>
+    <div class="funeral-petals" id="funeralPetals" aria-hidden="true"></div>
+
+    <div class="funeral-topbar">
+      <div class="funeral-brand">⚰️ DEPARTMENT OF TASK DEMISE — LIVE CEREMONY</div>
+      <div class="funeral-top-controls">
+        <button type="button" class="funeral-ctrl-btn" id="funeralBellToggle" aria-pressed="false">
+          🔇 Bell: Muted
+        </button>
+        <button type="button" class="funeral-ctrl-btn" id="funeralSkipEulogyBtn">
+          ⏭️ SKIP TO THE EULOGY
+        </button>
+        <button type="button" class="funeral-ctrl-btn funeral-exit-btn" id="funeralCloseBtn" aria-label="Close funeral ceremony">
+          ✕ Leave Ceremony
+        </button>
+      </div>
+    </div>
+
+    <div class="funeral-stage-wrapper">
+      <div class="funeral-scene-indicator" id="funeralSceneIndicator">Scene 1 of 9</div>
+      <div class="funeral-scene-body" id="funeralSceneBody"></div>
+    </div>
+  </div>
+
   <!-- Live Toast Notification -->
   <div class="portal-toast" id="portalToast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
   <script src="registration.js"></script>
+  <script src="graveyard.js"></script>
+  <script src="funeral.js"></script>
+  <script src="completion-approval.js"></script>
+  <script src="deletion-tribunal.js"></script>
 </body>
 </html>

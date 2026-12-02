@@ -485,6 +485,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 11. UI-Saster Task Management System (localStorage + Funny Interactions)
   // ------------------------------------------------------------------------
   const STORAGE_KEY = "ui_saster_tasks_v1";
+  const GRAVEYARD_KEY = "uiSasterGraveyard";
 
   const addMessages = [
     "Another victim has entered the list!",
@@ -538,31 +539,73 @@ document.addEventListener("DOMContentLoaded", () => {
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
+  function isValidIsoDate(val) {
+    return typeof val === "string" && /^\d{4}-\d{2}-\d{2}/.test(val) && !Number.isNaN(Date.parse(val));
+  }
+
+  function calculateDurationDays(createdAtIso, completedAtIso) {
+    if (!isValidIsoDate(createdAtIso) || !isValidIsoDate(completedAtIso)) {
+      return null;
+    }
+    const c = new Date(createdAtIso);
+    const d = new Date(completedAtIso);
+    const startDay = new Date(c.getFullYear(), c.getMonth(), c.getDate());
+    const endDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.max(0, Math.round((endDay.getTime() - startDay.getTime()) / 86400000));
+  }
+
+  function formatDisplayDate(isoStr) {
+    if (!isValidIsoDate(isoStr)) return "Creation date unavailable";
+    return new Date(isoStr).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  }
+
+  function formatDurationLabel(days) {
+    if (days === null || days === undefined) return "Duration unknown";
+    if (days === 0) return "0 days — completed on the same day";
+    if (days === 1) return "1 day";
+    return `${days} days`;
+  }
+
   function loadTasks() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw === null) {
+        const now = new Date();
+        const threeDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 3, 10, 30, 0);
         const starter = [
           {
             id: "seed-1",
             text: "Add my first real task (and feel proud)",
             priority: "normal",
             completed: false,
-            createdAt: "Today",
+            createdAt: threeDaysAgo.toISOString(),
+            completedAt: null,
           },
           {
             id: "seed-2",
-            text: "Stare at this terribly awesome UI",
-            priority: "later",
-            completed: true,
-            createdAt: "Today",
+            text: "Survive applying for official task completion",
+            priority: "urgent",
+            completed: false,
+            createdAt: now.toISOString(),
+            completedAt: null,
           },
         ];
         localStorage.setItem(STORAGE_KEY, JSON.stringify(starter));
         return starter;
       }
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      // Backward compatibility: preserve legacy records without inventing missing dates
+      return parsed.map((t) => ({
+        ...t,
+        text: t.text || t.title || "Untitled Task",
+        createdAt: isValidIsoDate(t.createdAt) ? t.createdAt : null,
+        completedAt: isValidIsoDate(t.completedAt) ? t.completedAt : null,
+      }));
     } catch {
       return [];
     }
@@ -575,6 +618,27 @@ document.addEventListener("DOMContentLoaded", () => {
       showToast("Could not save to localStorage (storage full or disabled)");
     }
   }
+
+  function loadGraveyard() {
+    try {
+      const raw = localStorage.getItem(GRAVEYARD_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveGraveyard(records) {
+    try {
+      localStorage.setItem(GRAVEYARD_KEY, JSON.stringify(records));
+    } catch {
+      showToast("Could not save graveyard records to localStorage");
+    }
+  }
+
+  let graveyardRecords = loadGraveyard();
 
   let tasks = loadTasks();
   let currentFilter = "all";
@@ -737,34 +801,53 @@ document.addEventListener("DOMContentLoaded", () => {
     taskListEl.innerHTML = filtered
       .map((task) => {
         const celebrated = task.id === lastCelebratedId ? "just-celebrated" : "";
+        const createdDisplay = isValidIsoDate(task.createdAt)
+          ? formatDisplayDate(task.createdAt)
+          : "Creation date unavailable";
+        const graveRecord = graveyardRecords.find((g) => g.taskId === task.id);
         return `
           <li class="task-card ${task.completed ? "is-completed" : ""} ${celebrated}" data-id="${escapeHtml(task.id)}">
             <div class="task-left">
-              <button
-                type="button"
-                class="task-toggle-btn"
-                data-action="toggle"
-                aria-label="${task.completed ? "Undo completion for" : "Mark completed"} ${escapeHtml(task.text)}"
-                title="${task.completed ? "Undo completion" : "Mark completed"}"
-              >
-                ${task.completed ? "✓" : ""}
-              </button>
+              <span class="task-status-badge" aria-hidden="true">${task.completed ? "⚰️" : "⏳"}</span>
               <div class="task-meta-wrap">
                 <span class="task-title">${escapeHtml(task.text)}</span>
                 <div class="task-badges">
                   ${getPriorityLabel(task.priority)}
-                  <span class="task-time">Added: ${escapeHtml(task.createdAt || "Today")}</span>
+                  <span class="task-time">Born: ${escapeHtml(createdDisplay)}</span>
+                  ${
+                    task.completed && isValidIsoDate(task.completedAt)
+                      ? `<span class="task-time">• Passed: ${escapeHtml(formatDisplayDate(task.completedAt))}</span>`
+                      : ""
+                  }
                 </div>
               </div>
             </div>
             <div class="task-actions">
               ${
                 task.completed
-                  ? `<button type="button" class="task-undo-label" data-action="toggle" aria-label="Undo ${escapeHtml(task.text)}">↩ Undo</button>`
-                  : ""
+                  ? `
+                    ${
+                      graveRecord
+                        ? `<button type="button" class="btn-view-grave" data-action="view-grave" data-grave-id="${escapeHtml(graveRecord.id)}" title="Inspect Memorial / Rewatch Funeral">⚰️ View Grave</button>`
+                        : ""
+                    }
+                    <button type="button" class="task-undo-label" data-action="undo" aria-label="Undo completion for ${escapeHtml(task.text)}">↩ Undo</button>
+                  `
+                  : `<button
+                      type="button"
+                      class="btn-apply-complete"
+                      data-action="apply-complete"
+                      title="Form C-404: Application for the Lawful Retirement of a Responsibility. Processing may cause emotional damage."
+                      aria-label="Apply for official task completion for ${escapeHtml(task.text)}"
+                    >⚖️ APPLY FOR OFFICIAL TASK COMPLETION</button>`
               }
-              <button type="button" class="task-delete-btn" data-action="delete" aria-label="Delete ${escapeHtml(task.text)}">
-                🗑️ Eliminate
+              <button
+                type="button"
+                class="btn-apply-terminate"
+                data-action="apply-delete"
+                aria-label="Apply for task termination for ${escapeHtml(task.text)}"
+              >
+                🚨 APPLY FOR TASK TERMINATION
               </button>
             </div>
           </li>
@@ -783,49 +866,102 @@ document.addEventListener("DOMContentLoaded", () => {
       text: cleaned,
       priority,
       completed: false,
-      createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      createdAt: new Date().toISOString(),
+      completedAt: null,
     };
     tasks.unshift(newTask);
     saveTasks();
     renderTasks();
+    window.UISasterGraveyard?.render?.();
     setReaction("🤡", customMessage || pickRandom(addMessages));
     return newTask;
   }
 
-  function toggleTask(id) {
-    const target = tasks.find((t) => t.id === id);
-    if (!target) return;
-    target.completed = !target.completed;
-    saveTasks();
-    if (target.completed) {
-      lastCelebratedId = target.id;
-      launchConfetti(80);
-      setReaction("🎉", pickRandom(completeMessages));
-    } else {
-      setReaction("↩️", pickRandom(undoMessages));
-    }
-    renderTasks();
+  function createGraveyardRecord(task, meta = {}) {
+    const existing = graveyardRecords.find((g) => g.taskId === task.id);
+    if (existing) return existing;
+
+    const createdAt = isValidIsoDate(task.createdAt) ? task.createdAt : null;
+    const completedAt = isValidIsoDate(task.completedAt) ? task.completedAt : new Date().toISOString();
+    const durationDays = calculateDurationDays(createdAt, completedAt);
+    const causes = [
+      "Excessive productivity.",
+      "Fatal encounter with effort.",
+      "Outlived 14 browser tabs.",
+      "Completed under mild duress.",
+    ];
+    const record = {
+      id: `grave-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      taskId: task.id,
+      title: task.text,
+      createdAt,
+      completedAt,
+      durationDays,
+      causeOfDeath: meta.causeOfDeath || pickRandom(causes),
+      excuseAudit: meta.excuse || "No excuse documented.",
+      eulogy: meta.eulogy || "",
+      funeralCompleted: true,
+    };
+    graveyardRecords.unshift(record);
+    saveGraveyard(graveyardRecords);
+    return record;
   }
 
-  function deleteTask(id) {
+  function approveTaskCompletion(id, meta = {}) {
+    const target = tasks.find((t) => t.id === id);
+    if (!target || target.completed) return null;
+    target.completed = true;
+    target.completedAt = new Date().toISOString();
+    saveTasks();
+    const graveRecord = createGraveyardRecord(target, meta);
+    lastCelebratedId = target.id;
+    launchConfetti(85);
+    setReaction("⚖️", pickRandom(completeMessages));
+    renderTasks();
+    window.UISasterGraveyard?.render?.();
+    return graveRecord;
+  }
+
+  function undoTaskCompletion(id) {
+    const target = tasks.find((t) => t.id === id);
+    if (!target || !target.completed) return;
+    target.completed = false;
+    target.completedAt = null;
+    saveTasks();
+    // Remove graveyard entry so reopened task is no longer listed as laid to rest
+    const beforeLen = graveyardRecords.length;
+    graveyardRecords = graveyardRecords.filter((g) => g.taskId !== id);
+    if (graveyardRecords.length !== beforeLen) {
+      saveGraveyard(graveyardRecords);
+    }
+    setReaction("↩️", pickRandom(undoMessages));
+    renderTasks();
+    window.UISasterGraveyard?.render?.();
+  }
+
+  function approveTaskDeletion(id) {
     const idx = tasks.findIndex((t) => t.id === id);
-    if (idx === -1) return;
+    if (idx === -1) return false;
     tasks.splice(idx, 1);
     saveTasks();
     renderTasks();
-    setReaction("💀", pickRandom(deleteMessages));
+    window.UISasterGraveyard?.render?.();
+    setReaction("⚖️", pickRandom(deleteMessages));
+    return true;
   }
 
   function clearCompletedTasks() {
     const completedCount = tasks.filter((t) => t.completed).length;
     if (!completedCount) {
-      setReaction("🧐", "Nothing completed to purge! Finish a task first.");
+      setReaction("🧐", "Nothing completed to purge! Complete a task via the Supreme Court first.");
       return;
     }
+    // Removes completed tasks from active list while preserving permanent Graveyard memorials
     tasks = tasks.filter((t) => !t.completed);
     saveTasks();
     renderTasks();
-    setReaction("🧹", `Purged ${completedCount} completed miracle(s)! Evidence destroyed.`);
+    window.UISasterGraveyard?.render?.();
+    setReaction("🧹", `Cleared ${completedCount} completed task(s) from the active list. Their graves remain in the Motivation Graveyard.`);
   }
 
   taskForm?.addEventListener("submit", (e) => {
@@ -846,11 +982,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const card = actionBtn.closest(".task-card");
     const id = card?.dataset.id;
     if (!id) return;
+    const action = actionBtn.dataset.action;
 
-    if (actionBtn.dataset.action === "toggle") {
-      toggleTask(id);
-    } else if (actionBtn.dataset.action === "delete") {
-      deleteTask(id);
+    if (action === "apply-complete") {
+      if (window.UISasterCompletion?.open) {
+        window.UISasterCompletion.open(id);
+      } else {
+        approveTaskCompletion(id);
+      }
+    } else if (action === "apply-delete") {
+      if (window.UISasterTermination?.open) {
+        window.UISasterTermination.open(id);
+      } else {
+        approveTaskDeletion(id);
+      }
+    } else if (action === "undo" || action === "toggle") {
+      undoTaskCompletion(id);
+    } else if (action === "view-grave") {
+      const graveId = actionBtn.dataset.graveId;
+      if (graveId && window.UISasterGraveyard?.openRecordModal) {
+        window.UISasterGraveyard.openRecordModal(graveId);
+      } else {
+        document.getElementById("motivation-graveyard")?.scrollIntoView({ behavior: "smooth" });
+      }
     }
   });
 
@@ -944,9 +1098,23 @@ document.addEventListener("DOMContentLoaded", () => {
     pickRandom(effects)();
   });
 
-  // Expose shared bridge for Department of Unnecessary Task Registration
+  // Expose shared bridge for all UI-Saster Departments
   window.UISasterApp = {
     addTask,
+    approveTaskCompletion,
+    approveTaskDeletion,
+    undoTaskCompletion,
+    getTaskById: (id) => tasks.find((t) => t.id === id) || null,
+    getTasksSnapshot: () => tasks.map((t) => ({ ...t })),
+    getGraveyardRecords: () => graveyardRecords.map((g) => ({ ...g })),
+    getGraveRecordById: (gid) => graveyardRecords.find((g) => g.id === gid) || null,
+    getGraveRecordByTaskId: (tid) => graveyardRecords.find((g) => g.taskId === tid) || null,
+    isValidIsoDate,
+    calculateDurationDays,
+    formatDisplayDate,
+    formatDurationLabel,
+    openModal,
+    closeModal,
     showToast,
     setReaction,
     launchConfetti,

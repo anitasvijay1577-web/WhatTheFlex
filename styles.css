@@ -2451,6 +2451,54 @@ body.chaos-comic * {
   }
 }
 
+.task-status-badge {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.btn-apply-complete {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  color: #ffffff;
+  border: 2.5px solid #18181b;
+  border-radius: 10px 4px 10px 4px;
+  padding: 6px 10px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #fde047;
+}
+.btn-apply-complete:hover {
+  filter: brightness(1.06);
+}
+
+.btn-apply-terminate {
+  background: #fff1f2;
+  color: #be123c;
+  border: 2px solid #e11d48;
+  border-radius: 8px 4px 10px 4px;
+  padding: 6px 10px;
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-apply-terminate:hover {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.btn-view-grave {
+  background: #1e1b4b;
+  color: #fde047;
+  border: 2px solid #6366f1;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
