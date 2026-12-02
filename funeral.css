@@ -1,0 +1,417 @@
+/* ==========================================================================
+   UI-Saster — The Grand Funeral Ceremony (funeral.css)
+   Full-Screen Midnight Mourning Experience
+   ========================================================================== */
+
+body.is-mourning .top-utility-bar,
+body.is-mourning .site-header,
+body.is-mourning .hero-section,
+body.is-mourning .notices-ticker-bar,
+body.is-mourning .main-portal-bg,
+body.is-mourning .site-footer {
+  filter: grayscale(100%) brightness(0.45);
+  transition: filter 0.6s ease;
+}
+
+.funeral-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, #09090b 70%, #000000 100%);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  animation: fadeOnly 0.45s ease;
+}
+.funeral-overlay[hidden] {
+  display: none;
+}
+
+.funeral-fog {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(148, 163, 184, 0.14), transparent 55%),
+    radial-gradient(ellipse at 80% 75%, rgba(148, 163, 184, 0.12), transparent 50%);
+  animation: fogDrift 12s ease-in-out infinite alternate;
+}
+
+.funeral-petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.funeral-petals span {
+  position: absolute;
+  top: -30px;
+  font-size: 1.3rem;
+  opacity: 0.7;
+  animation: petalFall 6.5s linear infinite;
+}
+
+.funeral-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 24px;
+  background: rgba(0, 0, 0, 0.65);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.funeral-brand {
+  font-family: "Times New Roman", Georgia, serif;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fde047;
+  font-size: 0.92rem;
+}
+
+.funeral-top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.funeral-ctrl-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1.5px solid #94a3b8;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.funeral-ctrl-btn:hover {
+  background: #334155;
+}
+.funeral-exit-btn {
+  border-color: #ef4444;
+  color: #fecaca;
+}
+
+.funeral-stage-wrapper {
+  position: relative;
+  z-index: 2;
+  width: min(860px, 94%);
+  margin: 24px auto 40px;
+  flex: 1;
+}
+
+.funeral-scene-indicator {
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-bottom: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.funeral-scene-body {
+  background: rgba(15, 23, 42, 0.88);
+  border: 2px solid #475569;
+  border-radius: 18px;
+  padding: 28px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  animation: modalPop 0.35s ease;
+}
+
+.funeral-bell-wrap {
+  text-align: center;
+  margin-bottom: 10px;
+}
+.funeral-bell {
+  display: inline-block;
+  font-size: 3.4rem;
+  transform-origin: top center;
+  animation: bellSwing 1.4s ease-in-out infinite;
+}
+
+.funeral-headline {
+  margin: 0 0 10px;
+  text-align: center;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+  color: #fde047;
+  letter-spacing: 0.04em;
+}
+
+.funeral-deceased-banner {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed #64748b;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 0 16px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.funeral-caption {
+  text-align: center;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 1.02rem;
+  color: #cbd5e1;
+  margin: 0 0 18px;
+}
+
+/* Mourners Grid */
+.mourners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.mourner-card {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1.5px solid #64748b;
+  border-radius: 12px;
+  padding: 12px;
+  animation: taskDramaticEnter 0.45s ease both;
+}
+.mourner-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.mourner-emoji {
+  font-size: 1.8rem;
+}
+.mourner-card strong {
+  color: #fde047;
+  font-size: 0.88rem;
+}
+.mourner-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  font-style: italic;
+}
+
+/* Hearse & Tiny Coffin Procession */
+.hearse-road {
+  position: relative;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.4) 0%, #0f172a 85%);
+  border-bottom: 4px dashed #64748b;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 16px 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+}
+
+.hearse-parade {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  animation: hearseDrive 7s linear infinite;
+}
+
+.hearse-vehicle {
+  background: #18181b;
+  border: 2px solid #94a3b8;
+  border-radius: 10px 18px 6px 6px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.coffin-label-tag {
+  background: #451a03;
+  color: #fef3c7;
+  border: 1px solid #d97706;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Eulogy & Crowd Bubbles */
+.eulogy-parchment {
+  background: #1e293b;
+  border: 2px solid #d97706;
+  border-radius: 12px;
+  padding: 18px 20px;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: #fef3c7;
+  margin: 14px 0;
+}
+
+.crowd-bubble {
+  text-align: center;
+  background: #0f172a;
+  border: 2.5px dashed #fde047;
+  border-radius: 14px;
+  padding: 16px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #fde047;
+  margin: 14px 0;
+}
+
+/* Burial & Tombstone Reveal */
+.burial-pit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0;
+}
+.lowering-coffin {
+  font-size: 2.4rem;
+  animation: coffinLower 1.6s ease forwards;
+}
+
+.ceremony-tombstone {
+  width: min(390px, 100%);
+  background: linear-gradient(180deg, #475569 0%, #334155 100%);
+  border: 3px solid #cbd5e1;
+  border-radius: 120px 120px 14px 14px;
+  padding: 28px 22px 20px;
+  text-align: center;
+  color: #f8fafc;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+  font-family: "Times New Roman", Georgia, serif;
+}
+.ceremony-tombstone h4 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  letter-spacing: 0.14em;
+  color: #fde047;
+}
+.tombstone-task-name {
+  font-size: 1.08rem;
+  font-weight: 800;
+  margin: 6px 0 10px;
+  color: #ffffff;
+}
+.tombstone-meta {
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+.tombstone-epitaph {
+  margin: 12px 0 6px;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+/* Ghost & Review Buttons */
+.ghost-float {
+  text-align: center;
+  font-size: 3rem;
+  animation: badgeFloat 2.6s ease-in-out infinite;
+}
+
+.funeral-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+.funeral-choice-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.funeral-choice-btn:hover,
+.funeral-choice-btn.selected {
+  background: #fde047;
+  color: #111827;
+  border-color: #ffffff;
+}
+
+.funeral-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.funeral-primary-btn {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #ffffff;
+  border: 2px solid #fde047;
+  border-radius: 10px;
+  padding: 11px 20px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.funeral-secondary-btn {
+  background: #334155;
+  color: #f8fafc;
+  border: 1.5px solid #94a3b8;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+@keyframes bellSwing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(18deg); }
+  75% { transform: rotate(-18deg); }
+}
+
+@keyframes hearseDrive {
+  0% { transform: translateX(-20%); }
+  100% { transform: translateX(115%); }
+}
+
+@keyframes coffinLower {
+  0% { transform: translateY(-28px); opacity: 0.5; }
+  100% { transform: translateY(8px); opacity: 1; }
+}
+
+@keyframes fogDrift {
+  0% { transform: translateX(-2%); }
+  100% { transform: translateX(2%); }
+}
+
+@keyframes petalFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 0.85; }
+  100% { transform: translateY(105vh) rotate(280deg); opacity: 0.15; }
+}
+
+@media (max-width: 680px) {
+  .funeral-scene-body {
+    padding: 18px 14px;
+  }
+  .funeral-topbar {
+    padding: 10px 14px;
+  }
+}
